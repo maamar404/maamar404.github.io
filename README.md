@@ -2,7 +2,7 @@
 Personal portfolio website showcasing my skills as a Full Stack Developer & Creative Designer.
 
 ## 🌐 Live Demo
-**[mohamedmaamar.me](https://mohamedmaamar.com)**
+**[mohamedmaamar.com](https://mohamedmaamar.com)**
 
 ## ✨ Features
 - **🎨 Modern Dark Theme**: Professional design with gradient accents and glassmorphism effects
