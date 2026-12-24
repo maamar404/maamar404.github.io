@@ -1,1674 +1,1873 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamed Maamar - Full Stack Developer & Designer</title>
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="./dist/output.css" rel="stylesheet">
-    <link href="./src/input.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                    },
-                    animation: {
-                        'fadeInUp': 'fadeInUp 0.8s ease-out',
-                        'fadeInLeft': 'fadeInLeft 0.8s ease-out',
-                        'fadeInRight': 'fadeInRight 0.8s ease-out',
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'slide-in': 'slideIn 0.5s ease-out',
-                        'scale-in': 'scaleIn 0.3s ease-out',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(30px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' }
-                        },
-                        fadeInLeft: {
-                            '0%': { opacity: '0', transform: 'translateX(-30px)' },
-                            '100%': { opacity: '1', transform: 'translateX(0)' }
-                        },
-                        fadeInRight: {
-                            '0%': { opacity: '0', transform: 'translateX(30px)' },
-                            '100%': { opacity: '1', transform: 'translateX(0)' }
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-20px)' }
-                        },
-                        slideIn: {
-                            '0%': { transform: 'translateY(-100%)' },
-                            '100%': { transform: 'translateY(0)' }
-                        },
-                        scaleIn: {
-                            '0%': { transform: 'scale(0.9)', opacity: '0' },
-                            '100%': { transform: 'scale(1)', opacity: '1' }
-                        }
-                    },
-                    backgroundImage: {
-                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-                        'hero-pattern': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Maamar, Full-Stack Developer in Casablanca</title>
+<meta name="description" content="Full-stack developer in Casablanca working with React, Next.js, React Native and Node.js. Projects, internships and contact details.">
+<link rel="canonical" href="https://mohamedmaamar.com/">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* Custom responsive adjustments */
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.5rem;
-                line-height: 1.2;
-            }
-            
-            .hero-subtitle {
-                font-size: 1.25rem;
-            }
-            
-            .hero-description {
-                font-size: 1rem;
-            }
-        }
+:root {
+  --bg: #0a0a0f;
+  --bg-raised: #12121a;
+  --bg-card: #16161f;
+  --text: #f0ede8;
+  --text-muted: #6b6b7b;
+  --text-secondary: #9a9aad;
+  --accent: #00ff88;
+  --accent-dim: rgba(0, 255, 136, 0.15);
+  --accent-glow: rgba(0, 255, 136, 0.4);
+  --border: #1e1e2a;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-serif: 'Instrument Serif', serif;
+}
 
-        @media (max-width: 480px) {
-            .hero-title {
-                font-size: 2rem;
-                line-height: 1.1;
-            }
-            
-            .hero-subtitle {
-                font-size: 1.125rem;
-            }
-        }
-    </style>
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg);
+}
 
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-heading);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a { color: var(--accent); text-decoration: none; transition: opacity 0.3s; }
+a:hover { opacity: 0.8; }
+
+img { max-width: 100%; display: block; }
+
+/* ========== SCROLL ANIMATIONS ========== */
+.reveal {
+  opacity: 0;
+  translate: 0 40px;
+}
+.reveal.visible {
+  opacity: 1;
+  translate: none;
+  animation: revealIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes revealIn { from { opacity: 0; translate: 0 40px; } }
+.reveal.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal.reveal-delay-3 { animation-delay: 0.3s; }
+.reveal.reveal-delay-4 { animation-delay: 0.4s; }
+.reveal.reveal-delay-5 { animation-delay: 0.5s; }
+
+/* ========== NAVIGATION ========== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, padding 0.3s;
+}
+/* Blur sits on a pseudo-element: on .nav itself it would confine the fixed mobile menu to the header */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(10, 10, 15, 0.8);
+}
+.nav.scrolled {
+  border-bottom-color: var(--border);
+  padding: 0.75rem 2rem;
+}
+.nav__logo {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+.nav__logo span { color: var(--text-muted); }
+.nav__links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav__links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.nav__links a:hover,
+.nav__links a.active {
+  color: var(--accent);
+  opacity: 1;
+}
+.nav__links a.active::after,
+.nav__links a:hover::after {
+  width: 100%;
+}
+
+/* Mobile hamburger */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav__toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.nav__toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__toggle.open span:nth-child(2) { opacity: 0; }
+.nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ========== CONTAINER ========== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ========== SECTION SHARED ========== */
+section {
+  position: relative;
+  padding: 8rem 0;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.section-label::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+}
+.section-number {
+  position: absolute;
+  top: 4rem;
+  right: 2rem;
+  font-family: var(--font-heading);
+  font-size: clamp(6rem, 12vw, 12rem);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+}
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+.section-heading .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* Horizontal rule decorator */
+.hr-decorator {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  margin: 3rem 0;
+  max-width: 200px;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 6rem;
+}
+.hero > .container { width: 100%; }
+
+/* Geometric shapes */
+.hero__shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__shape {
+  position: absolute;
+  border: 1px solid var(--border);
+  opacity: 0.4;
+}
+.hero__shape--1 {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  top: 10%;
+  right: -5%;
+  border-color: var(--accent-dim);
+}
+.hero__shape--2 {
+  width: 150px;
+  height: 150px;
+  top: 60%;
+  right: 15%;
+  transform: rotate(45deg);
+}
+.hero__shape--3 {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  top: 20%;
+  left: 60%;
+  background: var(--accent-dim);
+  border: none;
+}
+.hero__shape--4 {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent-dim), transparent);
+  top: 45%;
+  right: 5%;
+  border: none;
+}
+.hero__shape--5 {
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  bottom: -10%;
+  left: -10%;
+  border-color: rgba(255,255,255,0.03);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.hero__tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero__tag::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--accent-glow);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px var(--accent-glow); }
+  50% { opacity: 0.5; box-shadow: 0 0 4px var(--accent-glow); }
+}
+
+.hero__name {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+.hero__name .line {
+  display: block;
+  overflow: hidden;
+}
+.hero__name .line-inner {
+  display: block;
+  animation: heroReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform: translateY(110%);
+}
+.hero__name .line:nth-child(2) .line-inner { animation-delay: 0.15s; }
+@keyframes heroReveal {
+  to { transform: translateY(0); }
+}
+
+.hero__name .accent { color: var(--accent); }
+.hero__name .serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero__title {
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  letter-spacing: 0.05em;
+  animation: fadeIn 1s 0.5s both;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.hero__desc {
+  max-width: 500px;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 3rem;
+  animation: fadeIn 1s 0.7s both;
+}
+.hero__desc em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text);
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  animation: fadeIn 1s 0.9s both;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border: 1px solid var(--accent);
+  color: var(--bg);
+  background: var(--accent);
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover {
+  background: transparent;
+  color: var(--accent);
+  opacity: 1;
+}
+.btn--outline {
+  background: transparent;
+  color: var(--accent);
+}
+.btn--outline:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.btn svg { width: 16px; height: 16px; }
+
+.hero__scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: fadeIn 1s 1.2s both;
+}
+.hero__scroll span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  writing-mode: vertical-rl;
+}
+.hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--accent);
+  animation: scrollLine 2s infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Stats bar */
+.hero__stats {
+  position: absolute;
+  bottom: 3rem;
+  right: max(2rem, calc((100% - 1200px) / 2 + 2rem));
+  display: flex;
+  gap: 3rem;
+  animation: fadeIn 1s 1.1s both;
+}
+.hero__stat-num {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.hero__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.3rem;
+}
+
+/* ========== DIAGONAL DIVIDER ========== */
+.diagonal-divider {
+  height: 100px;
+  background: linear-gradient(to bottom right, var(--bg) 49.5%, var(--bg-raised) 50.5%);
+  position: relative;
+}
+.diagonal-divider--reverse {
+  background: linear-gradient(to bottom left, var(--bg-raised) 49.5%, var(--bg) 50.5%);
+}
+
+/* ========== ABOUT ========== */
+.about {
+  background: var(--bg-raised);
+}
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+.about__text p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about__text em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text);
+}
+.about__text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.about__info {
+  padding-top: 1rem;
+}
+.about__info-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.about__info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+}
+.about__info-card h4 {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.about__detail {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.about__detail:last-child { border-bottom: none; }
+.about__detail-label {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.about__detail-value {
+  color: var(--text);
+  text-align: right;
+}
+
+.about__social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.about__social a {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: all 0.3s;
+}
+.about__social a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+  opacity: 1;
+}
+.about__social a svg { width: 18px; height: 18px; }
+
+/* ========== SKILLS ========== */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.skill-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+.skill-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.skill-card:hover::after { transform: scaleX(1); }
+
+.skill-card__icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--accent-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+}
+.skill-card__icon svg { width: 24px; height: 24px; }
+
+.skill-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.skill-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.skill-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  transition: all 0.3s;
+}
+.skill-card:hover .skill-tag {
+  border-color: var(--accent-dim);
+}
+
+/* ========== PROJECTS ========== */
+.projects {
+  background: var(--bg-raised);
+}
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+.project-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: border-color 0.4s, transform 0.3s;
+}
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.project-card__header {
+  padding: 2rem 2rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.project-card__number {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  transition: color 0.3s;
+}
+.project-card:hover .project-card__number {
+  color: var(--accent-dim);
+}
+.project-card__type {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  padding: 0.3rem 0.75rem;
+}
+
+.project-card__body {
+  padding: 0 2rem 2rem;
+}
+.project-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+.project-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.project-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+.project-card__stack span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.project-card__link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent);
+  transition: gap 0.3s;
+}
+.project-card__link:hover { gap: 1rem; opacity: 1; }
+.project-card__link svg { width: 14px; height: 14px; }
+
+/* Glow effect on hover */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: linear-gradient(135deg, var(--accent-dim), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: -1;
+}
+.project-card:hover::before { opacity: 1; }
+
+/* ========== EXPERIENCE ========== */
+.experience__timeline {
+  position: relative;
+  z-index: 1;
+  padding-left: 3rem;
+}
+.experience__timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--border));
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 3.5rem;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-item__dot {
+  position: absolute;
+  left: -3rem;
+  top: 0.25rem;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  transform: translateX(-50%) translateX(-0.5px);
+  z-index: 2;
+}
+.timeline-item:first-child .timeline-item__dot {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.timeline-item__date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+.timeline-item__role {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.timeline-item__company {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+.timeline-item__desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.timeline-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.timeline-item__tags span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+/* ========== EDUCATION ========== */
+.education {
+  background: var(--bg-raised);
+}
+.education__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.edu-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  position: relative;
+  transition: border-color 0.3s;
+}
+.edu-card:hover {
+  border-color: var(--accent);
+}
+.edu-card__year {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+}
+.edu-card__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+.edu-card__school {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ========== CONTACT ========== */
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  position: relative;
+  z-index: 1;
+}
+.contact__info h3 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+.contact__info p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+.contact__detail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.contact__detail-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.contact__detail-icon svg { width: 16px; height: 16px; }
+.contact__detail-text {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.contact__detail-text a { color: var(--text-secondary); }
+.contact__detail-text a:hover { color: var(--accent); }
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.form-group {
+  position: relative;
+}
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  padding: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 3rem 0;
+}
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer__copy {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.footer__links {
+  display: flex;
+  gap: 2rem;
+}
+.footer__links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+.footer__links a:hover { color: var(--accent); opacity: 1; }
+
+/* ========== SVG DECORATIONS ========== */
+.geo-svg {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+.geo-svg--skills {
+  top: 2rem;
+  left: -40px;
+  width: 200px;
+  height: 200px;
+  opacity: 0.15;
+}
+.geo-svg--contact {
+  bottom: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  opacity: 0.08;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .hero__stats { display: none; }
+  .projects__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 5rem 0; }
+  .container { padding: 0 1.25rem; }
+
+  .nav, .nav.scrolled { padding: 0.75rem 1.25rem; }
+  .nav__logo { position: relative; z-index: 1001; }
+  .nav__links {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    flex-direction: column;
+    gap: 0;
+    padding: 5.5rem 1.25rem 2rem;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+  .nav__links.open { display: flex; animation: fadeIn 0.25s; }
+  .nav__links li { border-bottom: 1px solid var(--border); }
+  .nav__links a {
+    display: block;
+    padding: 0.9rem 0;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text);
+  }
+  .nav__links a::after { display: none; }
+  .nav__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+  }
+
+  .about__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .skills__grid { grid-template-columns: 1fr; }
+  .education__grid { grid-template-columns: 1fr; }
+  .contact__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .section-number { display: none; }
+  .hero__name { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .hero__scroll { display: none; }
+  .hero { min-height: auto; padding: 8rem 0 5rem; }
+
+  .experience__timeline { padding-left: 2rem; }
+  .timeline-item__dot { left: -2rem; }
+}
+
+@media (max-width: 480px) {
+  .hero__actions { flex-direction: column; align-items: flex-start; }
+  .about__info-card { padding: 1.5rem 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
+</style>
 </head>
-<body class="font-inter bg-gray-900 text-white overflow-x-hidden">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass-effect transition-all border-none duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center">
-                    <a href="#home">
-                    <img src="src/assets/logo.png" width="50" alt="Mohamed Maamar" >
-                    </a>
-                </div>
-                
-                <!-- Mobile menu button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-white hover:text-blue-400 focus:outline-none">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-                
-                <!-- Desktop Navigation -->
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#home" class="nav-link text-white hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
-                        <a href="#about" class="nav-link text-white hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">About</a>
-                        <a href="#skills" class="nav-link text-white hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Skills</a>
-                        <a href="#experience" class="nav-link text-white hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Experience</a>
-                        <a href="#portfolio" class="nav-link text-white hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Portfolio</a>
-                        <a href="#contact" class="nav-link text-white hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Contact</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Mobile Navigation -->
-            <div id="mobile-menu" class="md:hidden hidden bg-gray-800 rounded-lg mt-2 p-4">
-                <a href="#home" class="block text-white hover:text-blue-400 px-3 py-2 rounded-md text-base font-medium">Home</a>
-                <a href="#about" class="block text-white hover:text-blue-400 px-3 py-2 rounded-md text-base font-medium">About</a>
-                <a href="#skills" class="block text-white hover:text-blue-400 px-3 py-2 rounded-md text-base font-medium">Skills</a>
-                <a href="#experience" class="block text-white hover:text-blue-400 px-3 py-2 rounded-md text-base font-medium">Experience</a>
-                <a href="#portfolio" class="block text-white hover:text-blue-400 px-3 py-2 rounded-md text-base font-medium">Portfolio</a>
-                <a href="#contact" class="block text-white hover:text-blue-400 px-3 py-2 rounded-md text-base font-medium">Contact</a>
-            </div>
-        </div>
-    </nav>
+<body>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-        <div class="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 opacity-90"></div>
-            <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-20">
-                <div class="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-                    <!-- Text Content -->
-                    <div class="text-center lg:text-left space-y-6 sm:space-y-8 animate-fadeInLeft order-2 lg:order-1">
-                        <div class="space-y-4 sm:space-y-6">
-                            <h1 class="hero-title text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-                                Hi, I'm <span class="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Mohamed Maamar</span>
-                            </h1>
-                            <h2 class="hero-subtitle text-xl sm:text-2xl lg:text-3xl text-gray-300 font-light">
-                                Full Stack Developer & Creative Designer
-                            </h2>
-                            <p class="hero-description text-base sm:text-lg text-gray-400 max-w-2xl mx-auto lg:mx-0">
-                                I craft digital experiences that blend functionality with beautiful design. 
-                                Specializing in web development, UI/UX design, and graphic design.
-                            </p>
-                        </div>
-                        
-                        <!-- Action Buttons -->
-                        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start max-w-md mx-auto lg:mx-0">
-                            <a href="#portfolio" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg text-center">
-                                View My Work
-                            </a>
-                            <a href="src/assets/CV_MohamedMaamar.pdf" download="CV_MohamedMaamar.pdf" class="border-2 border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 text-center">
-                                Download CV
-                            </a>
-                        </div>
-                        
-                        <!-- Social Links -->
-                        <div class="flex gap-4 sm:gap-6 justify-center lg:justify-start pt-6 sm:pt-8">
-                            <a href="https://github.com/maamar404" target="_blank" class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 hover:bg-blue-600 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                                <i class="fab fa-github text-lg sm:text-xl"></i>
-                            </a>
-                            <a href="https://linkedin.com/in/maamar-mohamed" target="_blank" class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 hover:bg-blue-600 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                                <i class="fab fa-linkedin-in text-lg sm:text-xl"></i>
-                            </a>
-                            <a href="https://behance.net/mohamedmaamar7" target="_blank" class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 hover:bg-blue-600 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                                <i class="fab fa-behance text-lg sm:text-xl"></i>
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <!-- Profile Image -->
-                    <div class="flex justify-center items-center animate-fadeInRight order-1 lg:order-2">
-                        <div class="relative flex items-center justify-center">
-                            <!-- Animated background circle -->
-                            <div class="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full animate-pulse-slow opacity-5"></div>
-                            <!-- Logo image - perfectly centered -->
-                            <img src="src/assets/logo1.png" alt="Mohamed Maamar" class="absolute w-56 h-56 sm:w-72 sm:h-72 lg:w-88 lg:h-88 rounded-full object-cover ">
-                        </div>
-                    </div>
-                </div>
-            </div>
-    </section>
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav" id="nav">
+  <div class="nav__logo">mohamedmaamar<span>.com</span></div>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 animate-fadeInUp">
-                <h2 class="text-4xl lg:text-5xl font-bold mb-4">About Me</h2>
-                <p class="text-xl text-gray-400">Get to know me better</p>
-            </div>
-            
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6 animate-fadeInLeft">
-                    <h3 class="text-3xl font-bold text-blue-400">Passionate Developer & Designer</h3>
-                    <p class="text-gray-300 leading-relaxed">
-                        I'm a full-stack developer passionate about front-end development 
-                        and UI/UX design. I enjoy building clean, responsive, and user-focused 
-                        interfaces that bring ideas to life through both code and design.
-                    </p>
-                    <p class="text-gray-300 leading-relaxed">
-                        With experience as a freelance graphic designer, I've worked on diverse creative 
-                        projects that sharpened my eye for detail and strengthened my ability to deliver 
-                        polished, engaging visuals. This creative background allows me to bridge the gap 
-                        between design and development seamlessly.
-                    </p>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
-                        <div class="bg-gray-700 p-4 rounded-lg">
-                            <div class="text-blue-400 text-2xl font-bold">5+</div>
-                            <div class="text-sm text-gray-300">Personal Projects</div>
-                        </div>
-                        <div class="bg-gray-700 p-4 rounded-lg">
-                            <div class="text-purple-400 text-2xl font-bold">2+</div>
-                            <div class="text-sm text-gray-300">Years Experience</div>
-                        </div>
-                        <div class="bg-gray-700 p-4 rounded-lg">
-                            <div class="text-green-400 text-2xl font-bold">10+</div>
-                            <div class="text-sm text-gray-300">Technologies</div>
-                        </div>
-                        <div class="bg-gray-700 p-4 rounded-lg">
-                            <div class="text-red-400 text-2xl font-bold">∞</div>
-                            <div class="text-sm text-gray-300">Learning</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="flex justify-center animate-fadeInRight">
-                    <div class="relative">
-                        <div class="w-96 h-96 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl transform rotate-6"></div>
-                        <img src="src/assets/profile.jpg" alt="About Mohamed" class="absolute inset-2 w-92 h-92 rounded-2xl object-cover shadow-2xl">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 animate-fadeInUp">
-                <h2 class="text-4xl lg:text-5xl font-bold mb-4">Skills & Expertise</h2>
-                <p class="text-xl text-gray-400">Technologies and tools I work with</p>
-            </div>
-            
-            <div class="grid lg:grid-cols-3 gap-8">
-                <!-- Frontend Development -->
-                <div class="bg-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 animate-fadeInUp">
-                    <div class="text-center mb-6">
-                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-code text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-blue-400">Frontend Development</h3>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fab fa-html5 text-orange-500 text-xl"></i>
-                            <span>HTML5</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fab fa-css3-alt text-blue-500 text-xl"></i>
-                            <span>CSS3</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fab fa-js-square text-yellow-500 text-xl"></i>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fab fa-react text-cyan-400 text-xl"></i>
-                            <span>React</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fab fa-bootstrap text-purple-500 text-xl"></i>
-                            <span>Bootstrap</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <div class="w-5 h-5 bg-gradient-to-r from-cyan-400 to-blue-500 rounded"></div>
-                            <span>Tailwind</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Backend Development -->
-                <div class="bg-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 animate-fadeInUp" style="animation-delay: 0.2s;">
-                    <div class="text-center mb-6">
-                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-server text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-green-400">Backend Development</h3>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fab fa-node-js text-green-500 text-xl"></i>
-                            <span>Node.js</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fab fa-php text-indigo-400 text-xl"></i>
-                            <span>PHP</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fas fa-database text-blue-400 text-xl"></i>
-                            <span>MySQL</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fas fa-database text-green-400 text-xl"></i>
-                            <span>MongoDB</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Design -->
-                <div class="bg-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 animate-fadeInUp" style="animation-delay: 0.4s;">
-                    <div class="text-center mb-6">
-                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-palette text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-purple-400">Design</h3>
-                    </div>
-                    <div class="grid grid-cols-1 gap-4">
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fas fa-pen-nib text-blue-400 text-xl"></i>
-                            <span>UI/UX Design</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fas fa-paint-brush text-pink-400 text-xl"></i>
-                            <span>Graphic Design</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fas fa-vector-square text-purple-400 text-xl"></i>
-                            <span>Adobe XD</span>
-                        </div>
-                        <div class="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg">
-                            <i class="fas fa-image text-cyan-400 text-xl"></i>
-                            <span>Photoshop</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-<!-- Experience & Education Section -->
-<section id="experience" class="py-20 bg-gray-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16 animate-fadeInUp">
-            <h2 class="text-4xl lg:text-5xl font-bold mb-4">Experience & Education</h2>
-            <p class="text-xl text-gray-400">My professional journey and academic background</p>
-        </div>
-        
-        <div class="grid lg:grid-cols-2 gap-12">
-            <!-- Professional Experience -->
-            <div class="animate-fadeInLeft">
-                <div class="flex items-center mb-8">
-                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mr-4">
-                        <i class="fas fa-briefcase text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-3xl font-bold text-blue-400">Professional Experience</h3>
-                </div>
-                
-                <div class="space-y-8">
-
-                    <!-- Experience 1 -->
-                    <div class="relative pl-8 pb-8 border-l-2 border-blue-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-blue-500 rounded-full"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">Full Stack Developer (Intern)</h4>
-                                <span class="text-sm text-blue-400 bg-blue-900 px-3 py-1 rounded-full mt-2 sm:mt-0">16 March 2026 - 16 Mai 2026</span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-2">IMRC</p>
-                            <p class="text-gray-300 leading-relaxed">
-                                Design and full development from A to Z of an educational mobile application MVP (Taalim). 
-                                I implemented a robust architecture including a secure REST API (Node.js, Express, MongoDB, JWT)
-                                 with role management (Student, Teacher, Admin).
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Mobile App</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">React Native Expo</span>
-                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Cloudinary</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience 2 -->
-                    <div class="relative pl-8 pb-8 border-l-2 border-blue-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-blue-500 rounded-full"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">Full Stack Developer (Intern)</h4>
-                                <span class="text-sm text-blue-400 bg-blue-900 px-3 py-1 rounded-full mt-2 sm:mt-0">3 Nov 2025 - 31 Dec 2025</span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-2">Metaverse</p>
-                            <p class="text-gray-300 leading-relaxed">
-                                Cross-platform development (iOS/Android) of a tourist guide application using React Native and Expo, based on Figma mockups 
-                                and managed in Agile mode under Jira. I integrated Google Places and Routes/Directions APIs for geolocation and route calculation 
-                                on OpenStreetMap. I also implemented the Gemini AI model API (developed internally by the team) to create a chat system generating 
-                                personalized travel itineraries.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Mobile App</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Google Maps API</span>
-                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">React Native Expo</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience 3 -->
-                    <div class="relative pl-8 pb-8 border-l-2 border-blue-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-blue-500 rounded-full"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">Web Developer (Intern)</h4>
-                                <span class="text-sm text-blue-400 bg-blue-900 px-3 py-1 rounded-full mt-2 sm:mt-0">August 2025</span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-2">Matious</p>
-                            <p class="text-gray-300 leading-relaxed">
-                                Participated in the development and optimization of responsive websites to improve the user interface and overall user experience.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Web Development</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">UI/UX Design</span>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <!-- Experience 4 -->
-                    <div class="relative pl-8 pb-8 border-l-2 border-blue-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-blue-500 rounded-full"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">Graphic Designer - Freelance</h4>
-                                <span class="text-sm text-blue-400 bg-blue-900 px-3 py-1 rounded-full mt-2 sm:mt-0">2022 - 2024</span>
-                            </div>
-                            <p class="text-gray-300 leading-relaxed">
-                                Creation of visual materials, including logos, brochures and website interfaces. 
-                                Worked with diverse clients to deliver compelling visual solutions.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Adobe Creative Suite</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">UI/UX Design</span>
-                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Branding</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Experience 5 -->
-                    <div class="relative pl-8 pb-8 border-l-2 border-blue-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-blue-500 rounded-full"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">Graphic Designer (Intern)</h4>
-                                <span class="text-sm text-purple-400 bg-purple-900 px-3 py-1 rounded-full mt-2 sm:mt-0">August 2024</span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-2">Fusion Digital Agency</p>
-                            <p class="text-gray-300 leading-relaxed">
-                                Created visuals and digital content for online and print campaigns. 
-                                Collaborated with the creative team on various client projects.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">Digital Design</span>
-                                <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded-full text-xs">Print Design</span>
-                                <span class="bg-cyan-100 text-cyan-800 px-2 py-1 rounded-full text-xs">Campaign Design</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Experience 6 -->
-                    <div class="relative pl-8 border-l-2 border-blue-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-blue-500 rounded-full"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">Graphic Designer</h4>
-                                <span class="text-sm text-green-400 bg-green-900 px-3 py-1 rounded-full mt-2 sm:mt-0">Sep 2021 - Jan 2022</span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-2">RAWASSI Services</p>
-                            <p class="text-gray-300 leading-relaxed">
-                                Created print and online visual materials with advanced mastery of Adobe Creative Suite. 
-                                Developed comprehensive visual identity solutions.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">Adobe Photoshop</span>
-                                <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded-full text-xs">Adobe Illustrator</span>
-                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Visual Identity</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Education -->
-            <div class="animate-fadeInRight">
-                <div class="flex items-center mb-8">
-                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center mr-4">
-                        <i class="fas fa-graduation-cap text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-3xl font-bold text-green-400">Education</h3>
-                </div>
-                
-                <div class="space-y-8">
-                    <!-- Education 1 - European Bachelor (New) -->
-                    <div class="relative pl-8 pb-8 border-l-2 border-green-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-green-500 rounded-full animate-pulse"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-green-500/20">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">European Bachelor in Digital & Multimedia Techniques</h4>
-                                <span class="text-sm text-emerald-400 bg-emerald-900 px-3 py-1 rounded-full mt-2 sm:mt-0 flex items-center gap-1">
-                                    <i class="fas fa-star text-xs"></i>
-                                    2025
-                                </span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-2">FEDE - European Federation of Schools</p>
-                            <p class="text-gray-300 leading-relaxed">
-                                Specialized European qualification in digital technologies and multimedia, 
-                                focusing on modern web development, digital design, and interactive media creation.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Digital Technologies</span>
-                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Multimedia Design</span>
-                                <span class="bg-cyan-100 text-cyan-800 px-2 py-1 rounded-full text-xs">Interactive Media</span>
-                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">European Standards</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Education 2 - Current Bachelor -->
-                    <div class="relative pl-8 pb-8 border-l-2 border-green-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-green-500 rounded-full"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">Bachelor's Degree in Computer Development Engineering</h4>
-                                <span class="text-sm text-blue-400 bg-blue-900 px-3 py-1 rounded-full mt-2 sm:mt-0">Sep 2022 - Oct 2025</span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-2">ES2IM - Casablanca</p>
-                            <p class="text-gray-300 leading-relaxed">
-                                Currently pursuing a Bachelor's degree focusing on software development, 
-                                web technologies, and computer engineering fundamentals.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Software Development</span>
-                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Web Technologies</span>
-                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Computer Engineering</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Education 3 - Technical Diploma -->
-                    <div class="relative pl-8 pb-8 border-l-2 border-green-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-green-500 rounded-full"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">Specialized Technician Diploma in Civil Engineering</h4>
-                                <span class="text-sm text-purple-400 bg-purple-900 px-3 py-1 rounded-full mt-2 sm:mt-0">2018 - 2020</span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-2">ISBTP - Errachidia</p>
-                            <p class="text-gray-300 leading-relaxed">
-                                Comprehensive technical education in civil engineering, 
-                                providing strong analytical and problem-solving foundation.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">Civil Engineering</span>
-                                <span class="bg-cyan-100 text-cyan-800 px-2 py-1 rounded-full text-xs">Technical Analysis</span>
-                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Project Management</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Education 4 - Baccalaureate -->
-                    <div class="relative pl-8 border-l-2 border-green-500">
-                        <div class="absolute -left-2 top-0 w-4 h-4 bg-green-500 rounded-full"></div>
-                        <div class="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                                <h4 class="text-xl font-bold text-white">Baccalaureate Diploma</h4>
-                                <span class="text-sm text-green-400 bg-green-900 px-3 py-1 rounded-full mt-2 sm:mt-0">June 2016</span>
-                            </div>
-                            <p class="text-gray-400 text-sm mb-2">Lycée Prince Moulay Rachid - Midelt</p>
-                            <p class="text-gray-300 leading-relaxed">
-                                Specialized in Physics and Chemistry, building strong scientific and analytical foundations.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Physics</span>
-                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Chemistry</span>
-                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Scientific Method</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero__shapes">
+    <div class="hero__shape hero__shape--1"></div>
+    <div class="hero__shape hero__shape--2"></div>
+    <div class="hero__shape hero__shape--3"></div>
+    <div class="hero__shape hero__shape--4"></div>
+    <div class="hero__shape hero__shape--5"></div>
+  </div>
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__tag">Available for work</div>
+      <h1 class="hero__name">
+        <span class="line"><span class="line-inner">Mohamed</span></span>
+        <span class="line"><span class="line-inner"><span class="serif-accent">Maamar</span></span></span>
+      </h1>
+      <p class="hero__title">// Full-Stack Developer, web and mobile</p>
+      <p class="hero__desc">
+        I ship end-to-end web and mobile products—from APIs and auth to sharp interfaces.
+      </p>
+      <div class="hero__actions">
+        <a href="#projects" class="btn">
+          View Projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+        <a href="#contact" class="btn btn--outline">Get In Touch</a>
+      </div>
     </div>
-</section>    
-
-<!-- Portfolio Section -->
-<section id="portfolio" class="py-20 bg-gray-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16 animate-fadeInUp">
-            <h2 class="text-4xl lg:text-5xl font-bold mb-4">My Portfolio</h2>
-            <p class="text-xl text-gray-400">Projects I've worked on</p>
-        </div>
-        
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Project 1 - KRONOS -->
-            <div class="project-card bg-gray-900 rounded-2xl overflow-hidden shadow-xl cursor-pointer" onclick="openModal('kronos')">
-                <div class="relative overflow-hidden group">
-                    <img src="src/assets/kronos.png" alt="KRONOS E-Commerce" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div class="absolute bottom-4 left-4 right-4 text-white">
-                            <h3 class="text-xl font-bold mb-2">KRONOS E-Commerce</h3>
-                            <p class="text-sm opacity-90">Full-stack clothing brand platform</p>
-                        </div>
-                    </div>
-                    <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        Full Stack
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">React</span>
-                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Node.js</span>
-                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">MongoDB</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Project 2 - Golden Home -->
-            <div class="project-card bg-gray-900 rounded-2xl overflow-hidden shadow-xl cursor-pointer" onclick="openModal('goldenhome')">
-                <div class="relative overflow-hidden group">
-                    <img src="src/assets/goldenhome.png" alt="Golden Home" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div class="absolute bottom-4 left-4 right-4 text-white">
-                            <h3 class="text-xl font-bold mb-2">Golden Home</h3>
-                            <p class="text-sm opacity-90">Construction agency website</p>
-                        </div>
-                    </div>
-                    <div class="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        Website
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">HTML</span>
-                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">CSS</span>
-                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">JavaScript</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Project 3 - Mawaqit -->
-            <div class="project-card bg-gray-900 rounded-2xl overflow-hidden shadow-xl cursor-pointer" onclick="openModal('mawaqit')">
-                <div class="relative overflow-hidden group">
-                    <img src="src/assets/mawaqit.png" alt="Mawaqit" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div class="absolute bottom-4 left-4 right-4 text-white">
-                            <h3 class="text-xl font-bold mb-2">Mawaqit</h3>
-                            <p class="text-sm opacity-90">Prayer times app with beautiful UI</p>
-                        </div>
-                    </div>
-                    <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        React App
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">React</span>
-                        <span class="bg-cyan-100 text-cyan-800 px-2 py-1 rounded-full text-xs">Tailwind</span>
-                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">API</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Project 4 - Weather App -->
-            <div class="project-card bg-gray-900 rounded-2xl overflow-hidden shadow-xl cursor-pointer" onclick="openModal('weather')">
-                <div class="relative overflow-hidden group">
-                    <div class="w-full h-64 bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center">
-                        <div class="text-center text-white">
-                            <i class="fas fa-cloud-sun text-4xl mb-2"></i>
-                            <h3 class="text-xl font-bold">Weather App</h3>
-                        </div>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div class="absolute bottom-4 left-4 right-4 text-white">
-                            <h3 class="text-xl font-bold mb-2">Weather Dashboard</h3>
-                            <p class="text-sm opacity-90">Real-time weather app</p>
-                        </div>
-                    </div>
-                    <div class="absolute top-4 right-4 bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        API App
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">React</span>
-                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">API</span>
-                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Tailwind CSS</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Project 5 - FitFlex -->
-            <div class="project-card bg-gray-900 rounded-2xl overflow-hidden shadow-xl cursor-pointer" onclick="openModal('fitflex')">
-                <div class="relative overflow-hidden group">
-                    <img src="src/assets/fitflex.png" alt="FitFlex" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div class="absolute bottom-4 left-4 right-4 text-white">
-                            <h3 class="text-xl font-bold mb-2">FitFlex</h3>
-                            <p class="text-sm opacity-90">Modern fitness club website</p>
-                        </div>
-                    </div>
-                    <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        Landing Page
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">HTML</span>
-                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">CSS</span>
-                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Bootstrap</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Project 6 - Movies App -->
-            <div class="project-card bg-gray-900 rounded-2xl overflow-hidden shadow-xl cursor-pointer" onclick="openModal('movies')">
-                <div class="relative overflow-hidden group">
-                    <div class="w-full h-64 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
-                        <div class="text-center text-white">
-                            <i class="fas fa-film text-4xl mb-2"></i>
-                            <h3 class="text-xl font-bold">Movies App</h3>
-                        </div>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div class="absolute bottom-4 left-4 right-4 text-white">
-                            <h3 class="text-xl font-bold mb-2">MovieScope</h3>
-                            <p class="text-sm opacity-90">Movies info with modern UI</p>
-                        </div>
-                    </div>
-                    <div class="absolute top-4 right-4 bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        API App
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">React</span>
-                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">UI Design</span>
-                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">API</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+  </div>
+  <div class="hero__scroll">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+  <div class="hero__stats">
+    <div>
+      <div class="hero__stat-num">5+</div>
+      <div class="hero__stat-label">Projects</div>
     </div>
+    <div>
+      <div class="hero__stat-num">10+</div>
+      <div class="hero__stat-label">Technologies</div>
+    </div>
+  </div>
 </section>
 
-   <!-- Project Modals -->
-<!-- KRONOS Modal -->
-<div id="kronos-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-        <div class="relative">
-            <button onclick="closeModal('kronos')" class="absolute top-4 right-4 z-10 bg-gray-800 hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center text-white">
-                <i class="fas fa-times"></i>
-            </button>
-            
-            <!-- Carousel for KRONOS -->
-            <div class="relative h-64 md:h-80 overflow-hidden rounded-t-2xl">
-                <div class="carousel-container" id="kronos-carousel">
-                    <div class="carousel-slide active">
-                        <img src="src/assets/kronos1.png" alt="KRONOS" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/kronos2.png" alt="KRONOS" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/kronos3.png" alt="KRONOS" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/kronos4.png" alt="KRONOS" class="w-full h-full object-cover">
-                    </div>
-                </div>
-                
-                <!-- Carousel Controls -->
-                <button class="carousel-btn carousel-prev" onclick="prevSlide('kronos-carousel')">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="carousel-btn carousel-next" onclick="nextSlide('kronos-carousel')">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                
-                <!-- Carousel Indicators -->
-                <div class="carousel-indicators">
-                    <span class="indicator active" onclick="currentSlide('kronos-carousel', 1)"></span>
-                    <span class="indicator" onclick="currentSlide('kronos-carousel', 2)"></span>
-                    <span class="indicator" onclick="currentSlide('kronos-carousel', 3)"></span>
-                    <span class="indicator" onclick="currentSlide('kronos-carousel', 4)"></span>
-                </div>
-            </div>
-            
-            <div class="p-8">
-                <h2 class="text-3xl font-bold text-white mb-4">KRONOS E-Commerce Platform</h2>
-                <p class="text-gray-300 mb-6 leading-relaxed">
-                    A full-stack e-commerce platform for a clothing brand built with modern technologies. 
-                    Features include user authentication, product catalog, shopping cart, secure payment processing with Stripe, 
-                    order management, and an admin dashboard for inventory control.
-                </p>
-                
-                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <h3 class="text-xl font-semibold text-blue-400 mb-3">Key Features</h3>
-                        <ul class="space-y-2 text-gray-300">
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> User Authentication & Authorization</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Product Catalog with Search & Filter</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Shopping Cart & Wishlist</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Secure Payment with Stripe</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Order Tracking & Management</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Admin Dashboard</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-purple-400 mb-3">Technologies Used</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">React.js</span>
-                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">Node.js</span>
-                            <span class="bg-green-700 text-white px-3 py-1 rounded-full text-sm">Express.js</span>
-                            <span class="bg-green-800 text-white px-3 py-1 rounded-full text-sm">MongoDB</span>
-                            <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm">Stripe</span>
-                            <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
-                            <span class="bg-orange-600 text-white px-3 py-1 rounded-full text-sm">JWT</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="flex gap-4">
-                    <a href="https://mohamedmaamar.com/kronos" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                        <i class="fas fa-external-link-alt"></i> View Live Demo
-                    </a>
-                    <a href="#" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
-                </div>
-            </div>
+<!-- ========== DIVIDER ========== -->
+<div class="diagonal-divider"></div>
+
+<!-- ========== ABOUT ========== -->
+<section class="about" id="about">
+  <span class="section-number">01</span>
+  <div class="container">
+    <div class="section-label reveal">About Me</div>
+    <h2 class="section-heading reveal reveal-delay-1">From design files<br>to working <span class="italic">software</span></h2>
+    <hr class="hr-decorator reveal reveal-delay-2">
+    <div class="about__grid">
+      <div class="about__text reveal reveal-delay-2">
+        <p>
+          I'm <strong>Mohamed Maamar</strong>, a full-stack developer in <em>Casablanca, Morocco</em>. I build web and mobile products from end to end: the interface people use, the API behind it and the database underneath.
+        </p>
+        <p>
+          My background in <strong>graphic design</strong> shapes how I work. I think about hierarchy, spacing and what someone needs to see first, then I write the code that makes it work. That helps me take a <em>Figma file</em> to a finished product without losing the intent behind it.
+        </p>
+        <p>
+          Recently I built <strong>Toolentra</strong>, my own review site for AI tools, with Next.js, and customised WordPress into a product catalogue for <strong>Sturm Energy</strong>. I'm at my best when I can follow a feature from the first mockup to the live version.
+        </p>
+        <div class="about__social">
+          <a href="https://github.com/maamar404" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/maamar-mohamed" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://www.behance.net/mohamedmaamar7" target="_blank" rel="noopener" aria-label="Behance">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.41 1.93-.28.55-.67 1-1.16 1.35-.48.348-1.05.6-1.67.767-.66.165-1.32.25-2.07.25H0V4.51h6.938v-.007zM6.545 10.16c.6 0 1.096-.16 1.486-.48.39-.32.587-.78.587-1.39 0-.344-.065-.625-.18-.84-.12-.215-.29-.385-.51-.505-.21-.12-.46-.2-.72-.24-.27-.04-.56-.06-.87-.06H3.71v3.52h2.84l-.005-.005zm.19 5.56c.34 0 .66-.04.96-.12.3-.08.56-.2.79-.36.22-.16.4-.37.53-.63.13-.26.19-.58.19-.96 0-.75-.22-1.29-.64-1.62-.43-.33-.99-.49-1.67-.49H3.71v4.18h3.03-.005zM15.95 4.14h5.96v1.61h-5.96V4.14zm2.975 14.84c-.65 0-1.155-.2-1.54-.58-.39-.39-.62-.92-.67-1.6h6.66c.04-.83-.05-1.61-.28-2.33-.23-.72-.56-1.35-1-1.87-.44-.52-.98-.93-1.63-1.22-.65-.29-1.39-.44-2.22-.44-.75 0-1.44.15-2.07.44-.63.29-1.17.69-1.62 1.19-.45.5-.8 1.09-1.05 1.76-.25.67-.38 1.39-.38 2.16 0 .8.13 1.53.38 2.19.25.66.6 1.23 1.07 1.71.47.48 1.02.85 1.67 1.12.65.26 1.37.4 2.15.4.97 0 1.83-.22 2.58-.67.75-.44 1.34-1.15 1.76-2.13h-2.22c-.1.28-.35.54-.74.77-.39.23-.83.35-1.32.35l.01-.01zm-.05-6.62c.58 0 1.07.18 1.43.54.37.35.6.85.68 1.49h-4.39c.1-.65.36-1.15.75-1.5.4-.35.9-.53 1.53-.53z"/></svg>
+          </a>
         </div>
+      </div>
+      <div class="about__info reveal reveal-delay-3">
+        <div class="about__info-card">
+          <h4>Details</h4>
+          <div class="about__detail">
+            <span class="about__detail-label">Name</span>
+            <span class="about__detail-value">Mohamed Maamar</span>
+          </div>
+          <div class="about__detail">
+            <span class="about__detail-label">Location</span>
+            <span class="about__detail-value">Casablanca, Morocco</span>
+          </div>
+          <div class="about__detail">
+            <span class="about__detail-label">Languages</span>
+            <span class="about__detail-value">Arabic, French, English</span>
+          </div>
+          <div class="about__detail">
+            <span class="about__detail-label">CV</span>
+            <span class="about__detail-value"><a href="src/assets/CV_MohamedMaamar.pdf" target="_blank" rel="noopener">French (PDF)</a></span>
+          </div>
+          <div class="about__detail">
+            <span class="about__detail-label">Availability</span>
+            <span class="about__detail-value" style="color: var(--accent);">Worldwide</span>
+          </div>
+        </div>
+        <div class="about__info-card">
+          <h4>Contact</h4>
+          <div class="about__detail">
+            <span class="about__detail-label">Email</span>
+            <span class="about__detail-value"><a href="mailto:mohamedmaamar7@gmail.com">mohamedmaamar7@gmail.com</a></span>
+          </div>
+          <div class="about__detail">
+            <span class="about__detail-label">Phone</span>
+            <span class="about__detail-value"><a href="tel:+212613433722">+212 613 433 722</a></span>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 
-<!-- Golden Home Modal -->
-<div id="goldenhome-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-        <div class="relative">
-            <button onclick="closeModal('goldenhome')" class="absolute top-4 right-4 z-10 bg-gray-800 hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center text-white">
-                <i class="fas fa-times"></i>
-            </button>
-            
-            <!-- Carousel for Golden Home -->
-            <div class="relative h-64 md:h-80 overflow-hidden rounded-t-2xl">
-                <div class="carousel-container" id="goldenhome-carousel">
-                    <div class="carousel-slide active">
-                        <img src="src/assets/goldenhome1.png" alt="Golden Home" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/goldenhome2.png" alt="Golden Home" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/goldenhome3.png" alt="Golden Home" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/goldenhome4.png" alt="Golden Home" class="w-full h-full object-cover">
-                    </div>
-                </div>
-                
-                <!-- Carousel Controls -->
-                <button class="carousel-btn carousel-prev" onclick="prevSlide('goldenhome-carousel')">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="carousel-btn carousel-next" onclick="nextSlide('goldenhome-carousel')">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                
-                <!-- Carousel Indicators -->
-                <div class="carousel-indicators">
-                    <span class="indicator active" onclick="currentSlide('goldenhome-carousel', 1)"></span>
-                    <span class="indicator" onclick="currentSlide('goldenhome-carousel', 2)"></span>
-                    <span class="indicator" onclick="currentSlide('goldenhome-carousel', 3)"></span>
-                    <span class="indicator" onclick="currentSlide('goldenhome-carousel', 4)"></span>
-                </div>
-            </div>
-            
-            <div class="p-8">
-                <h2 class="text-3xl font-bold text-white mb-4">Golden Home Construction Agency</h2>
-                <p class="text-gray-300 mb-6 leading-relaxed">
-                    A professional website for a construction agency showcasing their services, completed projects, 
-                    and company information. The site features a modern design with project galleries, 
-                    service descriptions, client testimonials, and a contact system for inquiries.
-                </p>
-                
-                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <h3 class="text-xl font-semibold text-orange-400 mb-3">Key Features</h3>
-                        <ul class="space-y-2 text-gray-300">
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Responsive Design</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Project Portfolio Gallery</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Service Pages</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Contact Form</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Client Testimonials</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Company Information</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-purple-400 mb-3">Technologies Used</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-orange-600 text-white px-3 py-1 rounded-full text-sm">HTML5</span>
-                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">CSS3</span>
-                            <span class="bg-yellow-600 text-white px-3 py-1 rounded-full text-sm">JavaScript</span>
-                            <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm">Bootstrap</span>
-                            <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm">PHP</span>
-                            <span class="bg-blue-800 text-white px-3 py-1 rounded-full text-sm">MySQL</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="flex gap-4">
-                    <a href="#" class="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                        <i class="fas fa-external-link-alt"></i> View Live Demo
-                    </a>
-                    <a href="#" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
-                </div>
-            </div>
+<!-- ========== DIVIDER ========== -->
+<div class="diagonal-divider diagonal-divider--reverse"></div>
+
+<!-- ========== SKILLS ========== -->
+<section class="skills" id="skills">
+  <span class="section-number">02</span>
+  <!-- Geometric SVG decoration -->
+  <svg class="geo-svg geo-svg--skills" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="80" stroke="#00ff88" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="50" stroke="#00ff88" stroke-width="0.5"/>
+    <line x1="20" y1="100" x2="180" y2="100" stroke="#00ff88" stroke-width="0.5"/>
+    <line x1="100" y1="20" x2="100" y2="180" stroke="#00ff88" stroke-width="0.5"/>
+  </svg>
+  <div class="container">
+    <div class="section-label reveal">Skills & Tools</div>
+    <h2 class="section-heading reveal reveal-delay-1">Technologies I <span class="italic">work</span> with</h2>
+    <hr class="hr-decorator reveal reveal-delay-2">
+    <div class="skills__grid">
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
+        <h3 class="skill-card__title">Web &amp; Mobile</h3>
+        <div class="skill-card__list">
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">React Native / Expo</span>
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-3">
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3 class="skill-card__title">Backend, APIs &amp; Data</h3>
+        <div class="skill-card__list">
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">RESTful APIs</span>
+          <span class="skill-tag">JWT</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">PHP for forms</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-4">
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <h3 class="skill-card__title">CMS &amp; Integrations</h3>
+        <div class="skill-card__list">
+          <span class="skill-tag">WordPress child themes</span>
+          <span class="skill-tag">Elementor</span>
+          <span class="skill-tag">ACF</span>
+          <span class="skill-tag">WPForms</span>
+          <span class="skill-tag">Stripe</span>
+          <span class="skill-tag">Brevo API</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg>
+        </div>
+        <h3 class="skill-card__title">Workflow, CI/CD &amp; AI</h3>
+        <div class="skill-card__list">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Vercel CI/CD</span>
+          <span class="skill-tag">Jira / Agile</span>
+          <span class="skill-tag">Google Tag Manager</span>
+          <span class="skill-tag">Claude Code, AI-assisted</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-3">
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        </div>
+        <h3 class="skill-card__title">Design</h3>
+        <div class="skill-card__list">
+          <span class="skill-tag">Figma-to-code handoff</span>
+          <span class="skill-tag">Photoshop</span>
+          <span class="skill-tag">Illustrator</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-4">
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3 class="skill-card__title">Technical SEO basics</h3>
+        <div class="skill-card__list">
+          <span class="skill-tag">Metadata</span>
+          <span class="skill-tag">Sitemaps</span>
+          <span class="skill-tag">robots.txt</span>
+          <span class="skill-tag">Image optimisation</span>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 
-<!-- Mawaqit Modal -->
-<div id="mawaqit-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-        <div class="relative">
-            <button onclick="closeModal('mawaqit')" class="absolute top-4 right-4 z-10 bg-gray-800 hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center text-white">
-                <i class="fas fa-times"></i>
-            </button>
-            
-            <!-- Carousel for Mawaqit -->
-            <div class="relative h-64 md:h-80 overflow-hidden rounded-t-2xl">
-                <div class="carousel-container" id="mawaqit-carousel">
-                    <div class="carousel-slide active">
-                        <img src="src/assets/mawaqit1.png" alt="Mawaqit" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/mawaqit2.png" alt="Mawaqit" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/mawaqit3.png" alt="Mawaqit" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/mawaqit4.png" alt="Mawaqit" class="w-full h-full object-cover">
-                    </div>
-                </div>
-                
-                <!-- Carousel Controls -->
-                <button class="carousel-btn carousel-prev" onclick="prevSlide('mawaqit-carousel')">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="carousel-btn carousel-next" onclick="nextSlide('mawaqit-carousel')">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                
-                <!-- Carousel Indicators -->
-                <div class="carousel-indicators">
-                    <span class="indicator active" onclick="currentSlide('mawaqit-carousel', 1)"></span>
-                    <span class="indicator" onclick="currentSlide('mawaqit-carousel', 2)"></span>
-                    <span class="indicator" onclick="currentSlide('mawaqit-carousel', 3)"></span>
-                    <span class="indicator" onclick="currentSlide('mawaqit-carousel', 4)"></span>
-                </div>
-            </div>
-            
-            <div class="p-8">
-                <h2 class="text-3xl font-bold text-white mb-4">Mawaqit - Prayer Times App</h2>
-                <p class="text-gray-300 mb-6 leading-relaxed">
-                    A beautiful React application that displays accurate prayer times in real-time. 
-                    The app features an elegant Islamic-inspired design with automatic location detection, 
-                    multiple calculation methods, and a clean user interface that adapts to different screen sizes.
-                </p>
-                
-                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <h3 class="text-xl font-semibold text-green-400 mb-3">Key Features</h3>
-                        <ul class="space-y-2 text-gray-300">
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Real-time Prayer Times</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Automatic Location Detection</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Beautiful Islamic Design</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Responsive Layout</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Multiple Calculation Methods</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Time Until Next Prayer</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-purple-400 mb-3">Technologies Used</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">React.js</span>
-                            <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
-                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">Adhan API</span>
-                            <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm">Geolocation API</span>
-                            <span class="bg-orange-600 text-white px-3 py-1 rounded-full text-sm">JavaScript</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="flex gap-4">
-                    <a href="https://mohamedmaamar.com/prayer-times-app" target="_blank" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                        <i class="fas fa-external-link-alt"></i> View Live Demo
-                    </a>
-                    <a href="#" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                        <i class="fab fa-behance"></i> View Design
-                    </a>
-                </div>
-            </div>
+<!-- ========== DIVIDER ========== -->
+<div class="diagonal-divider"></div>
+
+<!-- ========== PROJECTS ========== -->
+<section class="projects" id="projects">
+  <span class="section-number">03</span>
+  <div class="container">
+    <div class="section-label reveal">Selected Work</div>
+    <h2 class="section-heading reveal reveal-delay-1">Featured <span class="italic">projects</span></h2>
+    <hr class="hr-decorator reveal reveal-delay-2">
+    <div class="projects__grid">
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-card__header">
+          <span class="project-card__number">01</span>
+          <span class="project-card__type">Full Stack</span>
         </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">KRONOS E-Commerce</h3>
+          <p class="project-card__desc">Academic project: an online streetwear shop with accounts, cart, wishlist, Stripe checkout and an admin dashboard. A React Native app runs on the same Express API.</p>
+          <div class="project-card__stack">
+            <span>React.js</span><span>React Native</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>JWT</span><span>Stripe</span><span>Tailwind CSS</span>
+          </div>
+          <a href="https://mohamedmaamar.com/kronos/" target="_blank" rel="noopener" class="project-card__link">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-card__header">
+          <span class="project-card__number">02</span>
+          <span class="project-card__type">Campaign Site</span>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">Tefal &amp; Moulinex Prize Draw</h3>
+          <p class="project-card__desc">Bilingual French and Arabic entry form for Groupe SEB Maroc. Customers upload their receipt; PHP checks each field and the file type before anything reaches MySQL.</p>
+          <div class="project-card__stack">
+            <span>PHP</span><span>MySQL</span><span>JavaScript</span><span>Google Tag Manager</span>
+          </div>
+          <a href="https://www.tefal-moulinex.com/" target="_blank" rel="noopener" class="project-card__link">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+          <a href="https://github.com/maamar404/tefal-moulinex-form" target="_blank" rel="noopener" class="project-card__link" style="margin-left: 1.5rem;">
+            Code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-card__header">
+          <span class="project-card__number">03</span>
+          <span class="project-card__type">WordPress</span>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">Sturm Energy</h3>
+          <p class="project-card__desc">Product catalogue for an industrial lubricants company. I adapted an existing template to the new brand, with a child theme, custom PHP category templates and ACF fields.</p>
+          <div class="project-card__stack">
+            <span>WordPress</span><span>Elementor</span><span>ACF</span><span>PHP</span><span>Brevo API</span>
+          </div>
+          <a href="https://github.com/maamar404/sturmenergy" target="_blank" rel="noopener" class="project-card__link">
+            Project Notes
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-card__header">
+          <span class="project-card__number">04</span>
+          <span class="project-card__type">Next.js</span>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">Toolentra</h3>
+          <p class="project-card__desc">My own review site for AI tools, with comparisons grouped by profession. Articles are MDX files, and pushes to GitHub deploy through Vercel.</p>
+          <div class="project-card__stack">
+            <span>Next.js</span><span>TypeScript</span><span>MDX</span><span>Tailwind CSS</span><span>Vercel</span>
+          </div>
+          <a href="https://www.toolentra.com/" target="_blank" rel="noopener" class="project-card__link">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+          <a href="https://github.com/maamar404/AiToolCompare" target="_blank" rel="noopener" class="project-card__link" style="margin-left: 1.5rem;">
+            Code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-card__header">
+          <span class="project-card__number">05</span>
+          <span class="project-card__type">API App</span>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">MovieScope</h3>
+          <p class="project-card__desc">Search the TMDB catalogue and filter it by genre, year, language and rating, with a detail page for each film.</p>
+          <div class="project-card__stack">
+            <span>React.js</span><span>React Router</span><span>TMDB API</span><span>Tailwind CSS</span>
+          </div>
+          <a href="https://mohamedmaamar.com/moviescope/" target="_blank" rel="noopener" class="project-card__link">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+          <a href="https://github.com/maamar404/moviescope" target="_blank" rel="noopener" class="project-card__link" style="margin-left: 1.5rem;">
+            Code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-card__header">
+          <span class="project-card__number">06</span>
+          <span class="project-card__type">API App</span>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">Météo Maroc</h3>
+          <p class="project-card__desc">Weather for Moroccan cities: current conditions, the next hours and a five-day forecast, with city search in French.</p>
+          <div class="project-card__stack">
+            <span>React.js</span><span>OpenWeatherMap API</span><span>Tailwind CSS</span>
+          </div>
+          <a href="https://mohamedmaamar.com/weather-app-morocco/" target="_blank" rel="noopener" class="project-card__link">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+          <a href="https://github.com/maamar404/weather-app-morocco" target="_blank" rel="noopener" class="project-card__link" style="margin-left: 1.5rem;">
+            Code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-card__header">
+          <span class="project-card__number">07</span>
+          <span class="project-card__type">React App</span>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">Mawaqit Prayer Times</h3>
+          <p class="project-card__desc">Daily prayer times by Moroccan city, with Hijri and Gregorian dates.</p>
+          <div class="project-card__stack">
+            <span>React.js</span><span>Aladhan API</span><span>Axios</span><span>Tailwind CSS</span>
+          </div>
+          <a href="https://mohamedmaamar.com/prayer-times-app/" target="_blank" rel="noopener" class="project-card__link">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+          <a href="https://github.com/maamar404/prayer-times-app" target="_blank" rel="noopener" class="project-card__link" style="margin-left: 1.5rem;">
+            Code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-card__header">
+          <span class="project-card__number">08</span>
+          <span class="project-card__type">Website</span>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">Golden Home</h3>
+          <p class="project-card__desc">Construction company site with service pages, a gallery of finished work and a small furniture shop.</p>
+          <div class="project-card__stack">
+            <span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>JavaScript</span>
+          </div>
+          <span class="project-card__link" style="color: var(--text-muted); cursor: default;">
+            Private Project
+          </span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-card__header">
+          <span class="project-card__number">09</span>
+          <span class="project-card__type">Landing Page</span>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">FitFlex Fitness Club</h3>
+          <p class="project-card__desc">Front-end concept for a gym, covering programmes, personal training and nutrition.</p>
+          <div class="project-card__stack">
+            <span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span>
+          </div>
+          <a href="https://mohamedmaamar.com/fitflex/" target="_blank" rel="noopener" class="project-card__link">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+          <a href="https://github.com/maamar404/fitflex" target="_blank" rel="noopener" class="project-card__link" style="margin-left: 1.5rem;">
+            Code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-card__header">
+          <span class="project-card__number">10</span>
+          <span class="project-card__type">Graphic Design</span>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">Logos, Brochures &amp; Print</h3>
+          <p class="project-card__desc">Work from my time as a graphic designer, in-house and freelance: visual identities, brochures and campaign visuals.</p>
+          <div class="project-card__stack">
+            <span>Photoshop</span><span>Illustrator</span>
+          </div>
+          <a href="https://www.behance.net/mohamedmaamar7" target="_blank" rel="noopener" class="project-card__link">
+            View on Behance
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 
-<!-- Weather Modal -->
-<div id="weather-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-        <div class="relative">
-            <button onclick="closeModal('weather')" class="absolute top-4 right-4 z-10 bg-gray-800 hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center text-white">
-                <i class="fas fa-times"></i>
-            </button>
-            
-            <!-- Carousel for Weather App -->
-            <div class="relative h-64 md:h-80 overflow-hidden rounded-t-2xl">
-                <div class="carousel-container" id="weather-carousel">
-                    <div class="carousel-slide active">
-                        <img src="src/assets/weather1.png" alt="Weather" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/weather2.png" alt="Weather" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/weather3.png" alt="Weather" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/weather4.png" alt="Weather" class="w-full h-full object-cover">
-                    </div>
-                </div>
-                
-                <!-- Carousel Controls -->
-                <button class="carousel-btn carousel-prev" onclick="prevSlide('weather-carousel')">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="carousel-btn carousel-next" onclick="nextSlide('weather-carousel')">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                
-                <!-- Carousel Indicators -->
-                <div class="carousel-indicators">
-                    <span class="indicator active" onclick="currentSlide('weather-carousel', 1)"></span>
-                    <span class="indicator" onclick="currentSlide('weather-carousel', 2)"></span>
-                    <span class="indicator" onclick="currentSlide('weather-carousel', 3)"></span>
-                    <span class="indicator" onclick="currentSlide('weather-carousel', 4)"></span>
-                </div>
-            </div>
-            
-            <div class="p-8">
-                <h2 class="text-3xl font-bold text-white mb-4">Weather App with API Integration</h2>
-                <p class="text-gray-300 mb-6 leading-relaxed">
-                    A modern weather application that provides real-time weather information for Moroccan cities. 
-                    Features current weather conditions, 5-day forecasts, beautiful weather animations, 
-                    and an intuitive user interface that makes checking the weather a delightful experience.
-                </p>
-                
-                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <h3 class="text-xl font-semibold text-cyan-400 mb-3">Key Features</h3>
-                        <ul class="space-y-2 text-gray-300">
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Real-time Weather Data</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> 5-Day Weather Forecast</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Moroccan Cities Focus</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Weather Animations</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Temperature Units Toggle</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Mobile Responsive</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-purple-400 mb-3">Technologies Used</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">React.js</span>
-                            <span class="bg-yellow-600 text-white px-3 py-1 rounded-full text-sm">Weather API</span>
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
-                            <span class="bg-orange-600 text-white px-3 py-1 rounded-full text-sm">JavaScript</span>
-                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">Axios</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="flex gap-4">
-                    <a href="https://mohamedmaamar.com/weather-app-morocco" target="_blank" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                        <i class="fas fa-external-link-alt"></i> View Live Demo
-                    </a>
-                    <a href="#" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
-                </div>
-            </div>
+<!-- ========== DIVIDER ========== -->
+<div class="diagonal-divider diagonal-divider--reverse"></div>
+
+<!-- ========== EXPERIENCE ========== -->
+<section class="experience" id="experience">
+  <span class="section-number">04</span>
+  <div class="container">
+    <div class="section-label reveal">Experience</div>
+    <h2 class="section-heading reveal reveal-delay-1">Where I've <span class="italic">worked</span></h2>
+    <hr class="hr-decorator reveal reveal-delay-2">
+    <div class="experience__timeline">
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__date">Mar &mdash; May 2026</div>
+        <h3 class="timeline-item__role">Full-Stack Developer (Intern)</h3>
+        <div class="timeline-item__company">IMRC</div>
+        <p class="timeline-item__desc">Designed and built the first version of Taalim, an educational mobile app, from the data model to the screens. Students, teachers and admins each get their own interface and permissions.</p>
+        <div class="timeline-item__tags">
+          <span>React Native</span><span>Expo</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>JWT</span><span>Cloudinary</span>
         </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__date">Nov &mdash; Dec 2025</div>
+        <h3 class="timeline-item__role">Full-Stack Developer (Intern)</h3>
+        <div class="timeline-item__company">Metaverse</div>
+        <p class="timeline-item__desc">Worked in an Agile team on a city-guide app for iOS and Android. I turned Figma mockups into screens, connected Google Places and Routes to an OpenStreetMap view, and integrated the Gemini API into a chat that drafts travel itineraries.</p>
+        <div class="timeline-item__tags">
+          <span>React Native</span><span>Expo</span><span>TypeScript</span><span>Google Places API</span><span>Google Routes API</span><span>Gemini API</span><span>Jira</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-4">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__date">August 2025</div>
+        <h3 class="timeline-item__role">Web Developer (Intern)</h3>
+        <div class="timeline-item__company">Matious</div>
+        <p class="timeline-item__desc">Helped build responsive websites and improve their interface and user experience.</p>
+        <div class="timeline-item__tags">
+          <span>Web Development</span><span>UI/UX</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-4">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__date">August 2024</div>
+        <h3 class="timeline-item__role">Graphic Designer (Intern)</h3>
+        <div class="timeline-item__company">Fusion Digital Agency</div>
+        <p class="timeline-item__desc">Created visuals for online and print campaigns with the creative team.</p>
+        <div class="timeline-item__tags">
+          <span>Digital Design</span><span>Print Design</span><span>Campaigns</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-4">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__date">2022 &mdash; 2024</div>
+        <h3 class="timeline-item__role">Graphic Designer</h3>
+        <div class="timeline-item__company">Freelance / Self-employed</div>
+        <p class="timeline-item__desc">Designed logos, brochures and website interfaces for a range of clients.</p>
+        <div class="timeline-item__tags">
+          <span>Adobe Creative Suite</span><span>UI/UX</span><span>Branding</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-4">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__date">Sep 2021 &mdash; Jan 2022</div>
+        <h3 class="timeline-item__role">Graphic Designer</h3>
+        <div class="timeline-item__company">RAWASSI Services</div>
+        <p class="timeline-item__desc">Produced print and online material, including visual identities.</p>
+        <div class="timeline-item__tags">
+          <span>Photoshop</span><span>Illustrator</span><span>Visual Identity</span>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 
-<!-- FitFlex Modal -->
-<div id="fitflex-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-        <div class="relative">
-            <button onclick="closeModal('fitflex')" class="absolute top-4 right-4 z-10 bg-gray-800 hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center text-white">
-                <i class="fas fa-times"></i>
-            </button>
-            
-            <!-- Carousel for FitFlex -->
-            <div class="relative h-64 md:h-80 overflow-hidden rounded-t-2xl">
-                <div class="carousel-container" id="fitflex-carousel">
-                    <div class="carousel-slide active">
-                        <img src="src/assets/fitflex1.png" alt="FitFlex" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/fitflex2.png" alt="FitFlex" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/fitflex3.png" alt="FitFlex" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/fitflex4.png" alt="FitFlex" class="w-full h-full object-cover">
-                    </div>
-                </div>
-                
-                <!-- Carousel Controls -->
-                <button class="carousel-btn carousel-prev" onclick="prevSlide('fitflex-carousel')">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="carousel-btn carousel-next" onclick="nextSlide('fitflex-carousel')">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                
-                <!-- Carousel Indicators -->
-                <div class="carousel-indicators">
-                    <span class="indicator active" onclick="currentSlide('fitflex-carousel', 1)"></span>
-                    <span class="indicator" onclick="currentSlide('fitflex-carousel', 2)"></span>
-                    <span class="indicator" onclick="currentSlide('fitflex-carousel', 3)"></span>
-                    <span class="indicator" onclick="currentSlide('fitflex-carousel', 4)"></span>
-                </div>
-            </div>
-            
-            <div class="p-8">
-                <h2 class="text-3xl font-bold text-white mb-4">FitFlex - Fitness Club Website</h2>
-                <p class="text-gray-300 mb-6 leading-relaxed">
-                    A modern, single-page fitness club website concept featuring dynamic sections for services, 
-                    trainers, membership plans, and facilities. The design emphasizes motivation and energy 
-                    with bold visuals, smooth animations, and an engaging user experience.
-                </p>
-                
-                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <h3 class="text-xl font-semibold text-red-400 mb-3">Key Features</h3>
-                        <ul class="space-y-2 text-gray-300">
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Modern One-Page Design</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Trainer Profiles</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Membership Plans</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Facilities Showcase</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Class Schedules</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Contact Information</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-purple-400 mb-3">Technologies Used</h3>
-                       <div class="flex flex-wrap gap-2">
-                           <span class="bg-orange-600 text-white px-3 py-1 rounded-full text-sm">HTML5</span>
-                           <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">CSS3</span>
-                           <span class="bg-yellow-600 text-white px-3 py-1 rounded-full text-sm">JavaScript</span>
-                           <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm">Bootstrap</span>
-                           <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">jQuery</span>
-                       </div>
-                   </div>
-               </div>
-               
-               <div class="flex gap-4">
-                   <a href="https://mohamedmaamar.com/fitflex" target="_blank" class="bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                       <i class="fas fa-external-link-alt"></i> View Live Demo
-                   </a>
-                   <a href="#" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                       <i class="fab fa-github"></i> View Code
-                   </a>
-               </div>
-           </div>
-       </div>
-   </div>
-</div>
+<!-- ========== DIVIDER ========== -->
+<div class="diagonal-divider"></div>
 
-<!-- Movies Modal -->
-<div id="movies-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden z-50 flex items-center justify-center p-4">
-   <div class="bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-       <div class="relative">
-           <button onclick="closeModal('movies')" class="absolute top-4 right-4 z-10 bg-gray-800 hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center text-white">
-               <i class="fas fa-times"></i>
-           </button>
-           
-           <!-- Carousel for Movies App -->
-           <div class="relative h-64 md:h-80 overflow-hidden rounded-t-2xl">
-               <div class="carousel-container" id="movies-carousel">
-                    <div class="carousel-slide active">
-                        <img src="src/assets/movies1.png" alt="Movies" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/movies2.png" alt="Movies" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/movies3.png" alt="Movies" class="w-full h-full object-cover">
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="src/assets/movies4.png" alt="Movies" class="w-full h-full object-cover">
-                    </div>
-                </div>
-               
-               <!-- Carousel Controls -->
-               <button class="carousel-btn carousel-prev" onclick="prevSlide('movies-carousel')">
-                   <i class="fas fa-chevron-left"></i>
-               </button>
-               <button class="carousel-btn carousel-next" onclick="nextSlide('movies-carousel')">
-                   <i class="fas fa-chevron-right"></i>
-               </button>
-               
-               <!-- Carousel Indicators -->
-               <div class="carousel-indicators">
-                   <span class="indicator active" onclick="currentSlide('movies-carousel', 1)"></span>
-                   <span class="indicator" onclick="currentSlide('movies-carousel', 2)"></span>
-                   <span class="indicator" onclick="currentSlide('movies-carousel', 3)"></span>
-                   <span class="indicator" onclick="currentSlide('movies-carousel', 4)"></span>
-               </div>
-           </div>
-           
-           <div class="p-8">
-               <h2 class="text-3xl font-bold text-white mb-4">MovieScope - Movies Information App</h2>
-               <p class="text-gray-300 mb-6 leading-relaxed">
-                   A modern React application that provides comprehensive movie information using external APIs. 
-                   Features include movie search, detailed information pages, ratings, trailers, cast information, 
-                   and a sleek user interface optimized for movie discovery and exploration.
-               </p>
-               
-               <div class="grid md:grid-cols-2 gap-6 mb-6">
-                   <div>
-                       <h3 class="text-xl font-semibold text-yellow-400 mb-3">Key Features</h3>
-                       <ul class="space-y-2 text-gray-300">
-                           <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Movie Search & Discovery</li>
-                           <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Detailed Movie Information</li>
-                           <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Ratings & Reviews</li>
-                           <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Cast & Crew Information</li>
-                           <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Trailer Integration</li>
-                           <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> Responsive Design</li>
-                       </ul>
-                   </div>
-                   <div>
-                       <h3 class="text-xl font-semibold text-purple-400 mb-3">Technologies Used</h3>
-                       <div class="flex flex-wrap gap-2">
-                           <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">React.js</span>
-                           <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm">Movie API</span>
-                           <span class="bg-yellow-600 text-white px-3 py-1 rounded-full text-sm">JavaScript</span>
-                           <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">CSS3</span>
-                           <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">Axios</span>
-                       </div>
-                   </div>
-               </div>
-               
-               <div class="flex gap-4">
-                   <a href="https://mohamedmaamar.com/moviescope" target="_blank" class="bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                       <i class="fas fa-external-link-alt"></i> View Live Demo
-                   </a>
-                   <a href="#" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
-                       <i class="fab fa-dribbble"></i> View Design
-                   </a>
-               </div>
-           </div>
-       </div>
-   </div>
-</div>
+<!-- ========== EDUCATION ========== -->
+<section class="education" id="education">
+  <span class="section-number">05</span>
+  <div class="container">
+    <div class="section-label reveal">Education</div>
+    <h2 class="section-heading reveal reveal-delay-1">Academic <span class="italic">background</span></h2>
+    <hr class="hr-decorator reveal reveal-delay-2">
+    <div class="education__grid">
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-card__year">2025</div>
+        <h3 class="edu-card__title">European Bachelor in Digital & Multimedia Techniques</h3>
+        <p class="edu-card__school">FEDE, European Federation of Schools</p>
+      </div>
+      <div class="edu-card reveal reveal-delay-3">
+        <div class="edu-card__year">Sep 2022 &mdash; Oct 2025</div>
+        <h3 class="edu-card__title">Bac+3 in Computer Development Engineering</h3>
+        <p class="edu-card__school">ES2IM Casablanca</p>
+      </div>
+      <div class="edu-card reveal reveal-delay-4">
+        <div class="edu-card__year">2018 &mdash; 2020</div>
+        <h3 class="edu-card__title">Specialized Technician Diploma in Civil Engineering</h3>
+        <p class="edu-card__school">ISBTP Errachidia</p>
+      </div>
+      <div class="edu-card reveal reveal-delay-5">
+        <div class="edu-card__year">2016</div>
+        <h3 class="edu-card__title">Baccalaureate (Physics & Chemistry)</h3>
+        <p class="edu-card__school">Lyc&eacute;e Prince Moulay Rachid Midelt</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 animate-fadeInUp">
-                <h2 class="text-4xl lg:text-5xl font-bold mb-4">Get In Touch</h2>
-                <p class="text-xl text-gray-400">Let's work together on your next project</p>
-            </div>
-            
-            <div class="max-w-4xl mx-auto">
-                <div class="bg-gray-800 rounded-2xl p-8 shadow-xl">
-                    <div class="text-center mb-8">
-                        <h3 class="text-2xl font-bold text-white mb-4">Let's create something amazing together</h3>
-                        <p class="text-gray-300 leading-relaxed">
-                            I'm always interested in new opportunities and exciting projects. 
-                            Whether you need a website, mobile app, or brand identity, let's discuss 
-                            how I can help bring your vision to life.
-                        </p>
-                    </div>
-                    
-                    <div class="grid md:grid-cols-3 gap-6">
-                        <div class="text-center p-6 bg-gray-700 rounded-xl hover:bg-gray-600 transition-colors duration-300">
-                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <i class="fas fa-envelope text-2xl text-white"></i>
-                            </div>
-                            <h4 class="text-lg font-semibold text-white mb-2">Email</h4>
-                            <p class="text-gray-300">mohamedmaamar7@gmail.com</p>
-                            <a href="mailto:mohamedmaamar7@gmail.com" class="inline-block mt-3 text-blue-400 hover:text-blue-300 transition-colors duration-200">
-                                Send Email
-                            </a>
-                        </div>
-                        
-                        <div class="text-center p-6 bg-gray-700 rounded-xl hover:bg-gray-600 transition-colors duration-300">
-                            <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <i class="fas fa-phone text-2xl text-white"></i>
-                            </div>
-                            <h4 class="text-lg font-semibold text-white mb-2">Phone</h4>
-                            <p class="text-gray-300">+212 613 433 722</p>
-                            <a href="tel:+212613433722" class="inline-block mt-3 text-green-400 hover:text-green-300 transition-colors duration-200">
-                                Call Now
-                            </a>
-                        </div>
-                        
-                        <div class="text-center p-6 bg-gray-700 rounded-xl hover:bg-gray-600 transition-colors duration-300">
-                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <i class="fas fa-map-marker-alt text-2xl text-white"></i>
-                            </div>
-                            <h4 class="text-lg font-semibold text-white mb-2">Location</h4>
-                            <p class="text-gray-300">Casablanca, Morocco</p>
-                            <span class="inline-block mt-3 text-purple-400">Available Worldwide</span>
-                        </div>
-                    </div>
-                    
-                    <div class="text-center mt-8">
-                        <div class="flex justify-center gap-6">
-                            <a href="https://github.com/maamar404" target="_blank" class="w-12 h-12 bg-gray-600 hover:bg-blue-600 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                                <i class="fab fa-github text-xl text-white"></i>
-                            </a>
-                            <a href="https://linkedin.com/in/maamar-mohamed" target="_blank" class="w-12 h-12 bg-gray-600 hover:bg-blue-600 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                                <i class="fab fa-linkedin-in text-xl text-white"></i>
-                            </a>
-                            <a href="https://behance.net/mohamedmaamar7" target="_blank" class="w-12 h-12 bg-gray-600 hover:bg-blue-600 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                                <i class="fab fa-behance text-xl text-white"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- ========== DIVIDER ========== -->
+<div class="diagonal-divider diagonal-divider--reverse"></div>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+  <span class="section-number">06</span>
+  <!-- Geometric SVG decoration -->
+  <svg class="geo-svg geo-svg--contact" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="50" y="50" width="200" height="200" stroke="#00ff88" stroke-width="0.5" transform="rotate(15 150 150)"/>
+    <rect x="80" y="80" width="140" height="140" stroke="#00ff88" stroke-width="0.5" transform="rotate(30 150 150)"/>
+    <rect x="110" y="110" width="80" height="80" stroke="#00ff88" stroke-width="0.5" transform="rotate(45 150 150)"/>
+  </svg>
+  <div class="container">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-heading reveal reveal-delay-1">Have a role or a<br><span class="italic">project</span> in mind?</h2>
+    <hr class="hr-decorator reveal reveal-delay-2">
+    <div class="contact__grid">
+      <div class="contact__info reveal reveal-delay-2">
+        <h3>What I'm open to</h3>
+        <p>Permanent roles (CDI), pre-employment internships, freelance projects and collaborations. Write to me directly or use the form.</p>
+        <div class="contact__detail">
+          <div class="contact__detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact__detail-text">
+            <a href="mailto:mohamedmaamar7@gmail.com">mohamedmaamar7@gmail.com</a>
+          </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-black py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="text-gray-400 mb-4 md:mb-0">
-                    <p>&copy; 2025 Mohamed Maamar. All rights reserved.</p>
-                </div>
-                
-                <div class="flex gap-6 mb-4 md:mb-0">
-                    <a href="#home" class="text-gray-400 hover:text-white transition-colors duration-200">Home</a>
-                    <a href="#about" class="text-gray-400 hover:text-white transition-colors duration-200">About</a>
-                    <a href="#skills" class="text-gray-400 hover:text-white transition-colors duration-200">Skills</a>
-                    <a href="#portfolio" class="text-gray-400 hover:text-white transition-colors duration-200">Portfolio</a>
-                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors duration-200">Contact</a>
-                </div>
-                
-                <div class="flex gap-4">
-                    <a href="https://github.com/maamar404" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-200">
-                        <i class="fab fa-github text-xl"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/maamar-mohamed" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-200">
-                        <i class="fab fa-linkedin-in text-xl"></i>
-                    </a>
-                    <a href="https://behance.net/mohamedmaamar7" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-200">
-                        <i class="fab fa-behance text-xl"></i>
-                    </a>
-                </div>
-            </div>
+        <div class="contact__detail">
+          <div class="contact__detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact__detail-text">
+            <a href="tel:+212613433722">+212 613 433 722</a>
+          </div>
         </div>
-    </footer>
+        <div class="contact__detail">
+          <div class="contact__detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact__detail-text">Casablanca, Morocco (Available Worldwide)</div>
+        </div>
+      </div>
+      <form class="contact__form reveal reveal-delay-3" action="https://formspree.io/f/xgopzgyg" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Job, internship, freelance, collaboration...">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="A few lines are enough to start." required></textarea>
+        </div>
+        <button type="submit" class="btn" style="align-self:flex-start;">
+          Send Message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
 
-    <script>
-    // Mobile menu toggle
-    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenu.classList.toggle('hidden');
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__copy">
+        &copy; 2026 Mohamed Maamar. All rights reserved.
+      </div>
+      <div class="footer__links">
+        <a href="https://github.com/maamar404" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/maamar-mohamed" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/mohamedmaamar7" target="_blank" rel="noopener">Behance</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+(function() {
+  'use strict';
+
+  // ── Intersection Observer for scroll animations ──
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px 0px -60px 0px',
+    threshold: 0.1
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
     });
+  }, observerOptions);
 
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-            // Close mobile menu if open
-            document.getElementById('mobile-menu').classList.add('hidden');
+  document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+  });
+
+  // ── Sticky nav scroll behavior ──
+  const nav = document.getElementById('nav');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    if (scrollY > 50) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    lastScroll = scrollY;
+  }, { passive: true });
+
+  // ── Active section highlighting ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinksAll = document.querySelectorAll('.nav__links a');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinksAll.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
         });
+      }
     });
+  }, { rootMargin: '-40% 0px -60% 0px', threshold: 0 });
 
-    // Navbar background on scroll
-    window.addEventListener('scroll', function() {
-        const navbar = document.getElementById('navbar');
-        if (window.scrollY > 50) {
-            navbar.classList.add('bg-gray-900', 'bg-opacity-95');
-            navbar.classList.remove('glass-effect');
-        } else {
-            navbar.classList.remove('bg-gray-900', 'bg-opacity-95');
-            navbar.classList.add('glass-effect');
-        }
+  sections.forEach(section => sectionObserver.observe(section));
+
+  // ── Mobile menu toggle ──
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  const setMenu = (open) => {
+    navToggle.classList.toggle('open', open);
+    navLinks.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
+  navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      setMenu(false);
+      navToggle.focus();
+    }
+  });
+
+  // Leaving the mobile layout with the menu open would keep the page locked
+  window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+    if (e.matches) setMenu(false);
+  });
+
+  // ── Smooth scroll for anchor links (fallback) ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ block: 'start' });
+      }
     });
+  });
 
-    // Carousel functionality
-    let carouselIntervals = {};
-
-    function initCarousel(carouselId) {
-        const carousel = document.getElementById(carouselId);
-        if (!carousel) return; // Exit if carousel doesn't exist
-        
-        const slides = carousel.querySelectorAll('.carousel-slide');
-        let currentSlide = 0;
-
-        function showSlide(n) {
-            slides[currentSlide].classList.remove('active');
-            const indicators = carousel.parentElement.querySelectorAll('.indicator');
-            if (indicators[currentSlide]) {
-                indicators[currentSlide].classList.remove('active');
-            }
-            
-            currentSlide = (n + slides.length) % slides.length;
-            
-            slides[currentSlide].classList.add('active');
-            if (indicators[currentSlide]) {
-                indicators[currentSlide].classList.add('active');
-            }
-        }
-
-        function nextSlideAuto() {
-            showSlide(currentSlide + 1);
-        }
-
-        // Auto-slide every 4 seconds
-        carouselIntervals[carouselId] = setInterval(nextSlideAuto, 4000);
-
-        // Pause auto-slide on hover
-        carousel.addEventListener('mouseenter', () => {
-            clearInterval(carouselIntervals[carouselId]);
-        });
-
-        // Resume auto-slide when not hovering
-        carousel.addEventListener('mouseleave', () => {
-            carouselIntervals[carouselId] = setInterval(nextSlideAuto, 4000);
-        });
-    }
-
-    function nextSlide(carouselId) {
-        const carousel = document.getElementById(carouselId);
-        if (!carousel) return;
-        
-        const slides = carousel.querySelectorAll('.carousel-slide');
-        const currentActive = carousel.querySelector('.carousel-slide.active');
-        const currentIndex = Array.from(slides).indexOf(currentActive);
-        
-        slides[currentIndex].classList.remove('active');
-        const indicators = carousel.parentElement.querySelectorAll('.indicator');
-        if (indicators[currentIndex]) {
-            indicators[currentIndex].classList.remove('active');
-        }
-        
-        const nextIndex = (currentIndex + 1) % slides.length;
-        slides[nextIndex].classList.add('active');
-        if (indicators[nextIndex]) {
-            indicators[nextIndex].classList.add('active');
-        }
-    }
-
-    function prevSlide(carouselId) {
-        const carousel = document.getElementById(carouselId);
-        if (!carousel) return;
-        
-        const slides = carousel.querySelectorAll('.carousel-slide');
-        const currentActive = carousel.querySelector('.carousel-slide.active');
-        const currentIndex = Array.from(slides).indexOf(currentActive);
-        
-        slides[currentIndex].classList.remove('active');
-        const indicators = carousel.parentElement.querySelectorAll('.indicator');
-        if (indicators[currentIndex]) {
-            indicators[currentIndex].classList.remove('active');
-        }
-        
-        const prevIndex = (currentIndex - 1 + slides.length) % slides.length;
-        slides[prevIndex].classList.add('active');
-        if (indicators[prevIndex]) {
-            indicators[prevIndex].classList.add('active');
-        }
-    }
-
-    function currentSlide(carouselId, n) {
-        const carousel = document.getElementById(carouselId);
-        if (!carousel) return;
-        
-        const slides = carousel.querySelectorAll('.carousel-slide');
-        const currentActive = carousel.querySelector('.carousel-slide.active');
-        const currentIndex = Array.from(slides).indexOf(currentActive);
-        
-        slides[currentIndex].classList.remove('active');
-        const indicators = carousel.parentElement.querySelectorAll('.indicator');
-        if (indicators[currentIndex]) {
-            indicators[currentIndex].classList.remove('active');
-        }
-        
-        if (slides[n - 1]) {
-            slides[n - 1].classList.add('active');
-        }
-        if (indicators[n - 1]) {
-            indicators[n - 1].classList.add('active');
-        }
-    }
-
-    // Enhanced Modal functions with carousel integration
-    function openModal(projectId) {
-        const modal = document.getElementById(projectId + '-modal');
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        
-        // Initialize carousel for this modal
-        const carouselId = projectId + '-carousel';
-        setTimeout(() => {
-            initCarousel(carouselId);
-        }, 100); // Small delay to ensure modal is fully rendered
-    }
-
-    function closeModal(projectId) {
-        const modal = document.getElementById(projectId + '-modal');
-        modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-        
-        // Clear carousel interval
-        const carouselId = projectId + '-carousel';
-        if (carouselIntervals[carouselId]) {
-            clearInterval(carouselIntervals[carouselId]);
-            delete carouselIntervals[carouselId];
-        }
-    }
-
-    // Close modal when clicking outside
-    document.querySelectorAll('.modal-backdrop').forEach(modal => {
-        modal.addEventListener('click', function(e) {
-            if (e.target === this) {
-                this.classList.add('hidden');
-                document.body.style.overflow = 'auto';
-                
-                // Clear all carousel intervals when closing modal
-                Object.keys(carouselIntervals).forEach(carouselId => {
-                    clearInterval(carouselIntervals[carouselId]);
-                    delete carouselIntervals[carouselId];
-                });
-            }
-        });
-    });
-
-    // Close modal with Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            document.querySelectorAll('.modal-backdrop').forEach(modal => {
-                modal.classList.add('hidden');
-            });
-            document.body.style.overflow = 'auto';
-            
-            // Clear all carousel intervals when closing modals
-            Object.keys(carouselIntervals).forEach(carouselId => {
-                clearInterval(carouselIntervals[carouselId]);
-                delete carouselIntervals[carouselId];
-            });
-        }
-    });
-
-    // Intersection Observer for animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    // Observe all animated elements
-    document.querySelectorAll('.animate-fadeInUp, .animate-fadeInLeft, .animate-fadeInRight').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        observer.observe(el);
-    });
-
-    // Initialize animations when page loads
-    window.addEventListener('load', function() {
-        console.log('Portfolio website loaded successfully with carousel functionality!');
-        
-        // Preload carousel images for better performance
-        const preloadImages = [
-            'src/assets/kronos1.png', 'src/assets/kronos2.png', 'src/assets/kronos3.png', 'src/assets/kronos4.png',
-            'src/assets/goldenhome1.png', 'src/assets/goldenhome2.png', 'src/assets/goldenhome3.png', 'src/assets/goldenhome4.png',
-            'src/assets/mawaqit1.png', 'src/assets/mawaqit2.png', 'src/assets/mawaqit3.png', 'src/assets/mawaqit4.png',
-            'src/assets/fitflex1.png', 'src/assets/fitflex2.png', 'src/assets/fitflex3.png', 'src/assets/fitflex4.png'
-        ];
-        
-        preloadImages.forEach(src => {
-            const img = new Image();
-            img.src = src;
-        });
-    });
-
-    // Touch support for mobile carousel navigation
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    function handleTouch(carouselId) {
-        const carousel = document.getElementById(carouselId);
-        if (!carousel) return;
-
-        carousel.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].screenX;
-        });
-
-        carousel.addEventListener('touchend', e => {
-            touchEndX = e.changedTouches[0].screenX;
-            handleSwipe(carouselId);
-        });
-    }
-
-    function handleSwipe(carouselId) {
-        const swipeThreshold = 50;
-        
-        if (touchEndX < touchStartX - swipeThreshold) {
-            // Swipe left - next slide
-            nextSlide(carouselId);
-        }
-        
-        if (touchEndX > touchStartX + swipeThreshold) {
-            // Swipe right - previous slide
-            prevSlide(carouselId);
-        }
-    }
-
-    // Initialize touch support for all carousels
-    document.addEventListener('DOMContentLoaded', function() {
-        const carouselIds = ['kronos-carousel', 'goldenhome-carousel', 'mawaqit-carousel', 'weather-carousel', 'fitflex-carousel', 'movies-carousel'];
-        carouselIds.forEach(id => {
-            handleTouch(id);
-        });
-    });
+})();
 </script>
+
 </body>
 </html>
