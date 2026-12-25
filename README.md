@@ -1,33 +1,30 @@
-# 🚀 Mohamed Maamar - Modern Portfolio
-Personal portfolio website showcasing my skills as a Full Stack Developer & Creative Designer.
+# 🚀 Mohamed Maamar - Portfolio
+Personal portfolio website showcasing my work as a Full-Stack Developer, web and mobile.
 
 ## 🌐 Live Demo
 **[mohamedmaamar.com](https://mohamedmaamar.com)**
 
 ## ✨ Features
-- **🎨 Modern Dark Theme**: Professional design with gradient accents and glassmorphism effects
-- **🎠 Interactive Carousels**: Auto-sliding project galleries with touch/swipe navigation
-- **📱 Responsive Design**: Mobile-first approach optimized for all devices
-- **⚡ Smooth Animations**: Scroll-triggered effects and floating background elements
-- **💫 Tailwind CSS v3**: Modern utility-first styling with custom configurations
+- **🎨 Dark Theme**: Near-black background, green accent and geometric details
+- **📱 Responsive Design**: Adapts to desktop and mobile, with a mobile menu
+- **⚡ Scroll Animations**: Sections reveal on scroll, with support for reduced-motion settings
+- **📄 CV Downloads**: Available in English and French
+- **✉️ Contact Form**: Handled by Formspree
 
 ## 🛠️ Technologies
-- **Frontend**: HTML5, Tailwind CSS v3, JavaScript ES6+
-- **Design**: Responsive Grid, CSS Animations, Font Awesome 6.4.0
-- **Performance**: Optimized images, smooth scrolling, cross-browser compatibility
+- HTML5, CSS3 and vanilla JavaScript, all in a single `index.html`
+- Google Fonts: Space Grotesk, DM Mono and Instrument Serif
+- Hosted on GitHub Pages
 
 ## 🔧 Setup
+No dependencies and no build step:
+
 ```bash
-# Clone repository
 git clone https://github.com/maamar404/maamar404.github.io.git
 cd maamar404.github.io
+```
 
-# Install dependencies
-npm install
-
-# Build Tailwind CSS
-npm run build-css
-
+Then open `index.html` in a browser.
 
 ## 📧 Contact
 - **Email**: [mohamedmaamar7@gmail.com](mailto:mohamedmaamar7@gmail.com)
