@@ -9,7 +9,7 @@ Personal portfolio website showcasing my work as a Full-Stack Developer, web and
 - **📱 Responsive Design**: Adapts to desktop and mobile, with a mobile menu
 - **⚡ Scroll Animations**: Sections reveal on scroll, with support for reduced-motion settings
 - **📄 CV Downloads**: Available in English and French
-- **✉️ Contact Form**: Handled by Formspree
+- **✉️ Contact Form**: Handled by EmailJS
 
 ## 🛠️ Technologies
 - HTML5, CSS3 and vanilla JavaScript, all in a single `index.html`

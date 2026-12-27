@@ -1233,7 +1233,7 @@ section {
           <h4>Contact</h4>
           <div class="about__detail">
             <span class="about__detail-label">Email</span>
-            <span class="about__detail-value"><a href="mailto:mohamedmaamar7@gmail.com">mohamedmaamar7@gmail.com</a></span>
+            <span class="about__detail-value"><a href="mailto:contact@mohamedmaamar.com">contact@mohamedmaamar.com</a></span>
           </div>
           <div class="about__detail">
             <span class="about__detail-label">Phone</span>
@@ -1712,7 +1712,7 @@ section {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <div class="contact__detail-text">
-            <a href="mailto:mohamedmaamar7@gmail.com">mohamedmaamar7@gmail.com</a>
+            <a href="mailto:contact@mohamedmaamar.com">contact@mohamedmaamar.com</a>
           </div>
         </div>
         <div class="contact__detail">
@@ -1730,7 +1730,7 @@ section {
           <div class="contact__detail-text">Casablanca, Morocco (Available Worldwide)</div>
         </div>
       </div>
-      <form class="contact__form reveal reveal-delay-3" action="https://formspree.io/f/xgopzgyg" method="POST">
+      <form id="contact-form" class="contact__form reveal reveal-delay-3">
         <div class="form-row">
           <div class="form-group">
             <label for="name">Your Name</label>
@@ -1749,10 +1749,11 @@ section {
           <label for="message">Message</label>
           <textarea id="message" name="message" placeholder="A few lines are enough to start." required></textarea>
         </div>
-        <button type="submit" class="btn" style="align-self:flex-start;">
+        <button type="submit" id="submit-btn" class="btn" style="align-self:flex-start;">
           Send Message
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
+        <p id="form-status" role="status" style="margin-top:12px;font-size:14px;"></p>
       </form>
     </div>
   </div>
@@ -1871,6 +1872,44 @@ section {
   });
 
 })();
+</script>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init({
+    publicKey: "EK2nX1GhvtXRIsFqW",
+  });
+
+  const contactForm = document.getElementById("contact-form");
+  const submitBtn = document.getElementById("submit-btn");
+  const formStatus = document.getElementById("form-status");
+
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Disable button while sending
+    const originalBtnHTML = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    formStatus.textContent = "";
+
+    emailjs.sendForm("service_8hf4nhp", "template_hznw0ov", this)
+      .then(() => {
+        formStatus.style.color = "#00ff88";
+        formStatus.textContent = "Message sent! I'll get back to you soon.";
+        contactForm.reset();
+      })
+      .catch((error) => {
+        console.error("EmailJS Error:", error);
+        formStatus.style.color = "#ff5c5c";
+        formStatus.textContent = "Something went wrong. Please try again or email me directly.";
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+      });
+  });
 </script>
 
 </body>
