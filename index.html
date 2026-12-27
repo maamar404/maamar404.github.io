@@ -1103,6 +1103,114 @@ section {
   .about__info-card { padding: 1.5rem 1.25rem; }
 }
 
+/* ========== CHAT ASSISTANT ========== */
+.chat [hidden] { display: none; }
+.chat__launcher {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 900;
+  padding: 0.9rem 1.25rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.chat__launcher:hover { background: var(--bg-card); }
+.chat__panel {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 901;
+  display: flex;
+  flex-direction: column;
+  width: 390px;
+  height: min(600px, calc(100vh - 7rem));
+  height: min(600px, calc(100dvh - 7rem));
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.25s;
+}
+.chat__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.chat__title { font-size: 1rem; font-weight: 600; }
+.chat__close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.chat__close:hover { color: var(--accent); }
+.chat__close svg { width: 18px; height: 18px; }
+.chat__log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.chat__msg {
+  max-width: 88%;
+  flex-shrink: 0;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat__msg--assistant { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border); }
+.chat__msg--user { align-self: flex-end; background: var(--accent-dim); }
+.chat__msg--error { align-self: flex-start; border: 1px solid #ff5c5c; }
+.chat__msg a { text-decoration: underline; }
+.chat__typing { color: var(--text-secondary); animation: pulse 1.4s infinite; }
+.chat__starters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chat__starters button {
+  padding: 0.55rem 0.8rem;
+  background: none;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.chat__starters button:hover { background: var(--accent-dim); }
+.chat__form { display: flex; gap: 0.5rem; padding: 0.75rem 0.75rem 0; border-top: 1px solid var(--border); }
+.chat__form textarea {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  max-height: 140px;
+  resize: none;
+  padding: 0.7rem 0.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.chat__form .btn { width: 48px; height: 48px; padding: 0; justify-content: center; }
+.chat__form .btn:disabled { opacity: 0.4; cursor: default; }
+.chat__note { padding: 0.6rem 0.9rem 0.75rem; font-size: 0.72rem; line-height: 1.45; color: var(--text-secondary); }
+.chat :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .chat__launcher { right: 1rem; bottom: 1rem; }
+  .chat__panel { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; height: calc(100vh - 5.5rem); height: calc(100dvh - 5.5rem); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
@@ -1777,6 +1885,38 @@ section {
   </div>
 </footer>
 
+<!-- ========== CHAT ASSISTANT ========== -->
+<div class="chat" id="chat">
+  <button type="button" class="btn chat__launcher" id="chatOpen" aria-expanded="false" aria-controls="chatPanel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Ask my AI
+  </button>
+  <div class="chat__panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>
+    <div class="chat__header">
+      <h2 class="chat__title" id="chatTitle">Mohamed's AI assistant</h2>
+      <button type="button" class="chat__close" id="chatClose" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="chat__log" id="chatLog" role="log" aria-live="polite" tabindex="0" aria-label="Conversation">
+      <div class="chat__msg chat__msg--assistant">Hi! Ask me about Mohamed's work, or paste a job offer to see how well he fits. English, français, العربية.</div>
+      <div class="chat__starters" id="chatStarters">
+        <button type="button">What does he do?</button>
+        <button type="button">Show me his best projects</button>
+        <button type="button">Check my job offer</button>
+        <button type="button">I have a project idea</button>
+      </div>
+    </div>
+    <form class="chat__form" id="chatForm">
+      <textarea id="chatInput" rows="1" dir="auto" aria-label="Your message" placeholder="Type your question"></textarea>
+      <button type="submit" class="btn" id="chatSend" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+    <p class="chat__note">AI assistant, can make mistakes. Messages are processed by Google or Cloudflare. Please don't share personal or confidential information.</p>
+  </div>
+</div>
+
 <!-- ========== JAVASCRIPT ========== -->
 <script>
 (function() {
@@ -1922,6 +2062,149 @@ section {
         if (captchaReady) grecaptcha.reset();
       });
   });
+</script>
+
+<!-- Chat assistant (the Worker behind it is in chatbot-worker/) -->
+<script>
+(function() {
+  'use strict';
+
+  const API_URL = 'https://chat.mohamedmaamar.com';
+  const MAX_CHARS = 6000;
+  const ERRORS = {
+    too_long: 'That message is too long. Please keep it under ' + MAX_CHARS + ' characters, for example just the requirements of the offer.',
+    rate_limited: 'That was a lot of messages at once. Please wait a minute and try again.',
+    unavailable: 'The assistant is not available right now. You can still reach Mohamed directly.'
+  };
+
+  const openBtn = document.getElementById('chatOpen');
+  const panel = document.getElementById('chatPanel');
+  const log = document.getElementById('chatLog');
+  const starters = document.getElementById('chatStarters');
+  const form = document.getElementById('chatForm');
+  const input = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('chatSend');
+
+  const history = []; // kept in memory only, gone on reload
+  let busy = false;
+
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    openBtn.hidden = open;
+    openBtn.setAttribute('aria-expanded', String(open));
+    (open ? input : openBtn).focus();
+  };
+
+  // Replies are added as text nodes, never as HTML. Only **bold**, https links and emails are styled.
+  const renderText = (el, text) => {
+    const pattern = /\*\*([^*\n]+)\*\*|(https:\/\/[^\s<>"'()\[\]*]+)|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
+    let last = 0;
+    for (const m of text.matchAll(pattern)) {
+      el.append(text.slice(last, m.index));
+      last = m.index + m[0].length;
+      if (m[1]) {
+        const strong = document.createElement('strong');
+        strong.textContent = m[1];
+        el.append(strong);
+        continue;
+      }
+      const label = m[2] ? m[2].replace(/[.,;:!?،؛؟]+$/, '') : m[3];
+      const link = document.createElement('a');
+      link.textContent = label;
+      link.href = m[2] ? label : 'mailto:' + label;
+      if (m[2]) { link.target = '_blank'; link.rel = 'noopener'; }
+      el.append(link, m[0].slice(label.length));
+    }
+    el.append(text.slice(last));
+  };
+
+  const addMessage = (type, text) => {
+    const el = document.createElement('div');
+    el.className = 'chat__msg chat__msg--' + type;
+    el.dir = 'auto';
+    renderText(el, text);
+    log.append(el);
+    // Show the start of long replies rather than their end
+    log.scrollTop = type === 'assistant' ? el.offsetTop - log.offsetTop - 12 : log.scrollHeight;
+    return el;
+  };
+
+  const showError = (code) => {
+    const el = addMessage('error', ERRORS[code] || ERRORS.unavailable);
+    if (code === 'too_long' || code === 'rate_limited') return;
+    const link = document.createElement('a');
+    link.href = '#contact';
+    link.textContent = 'Go to the contact form';
+    link.addEventListener('click', () => setOpen(false));
+    el.append(' ', link);
+    log.scrollTop = log.scrollHeight;
+  };
+
+  const resizeInput = () => {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight + 2, 140) + 'px';
+  };
+
+  const send = async (text) => {
+    text = text.trim();
+    if (!text || busy) return;
+    if (text.length > MAX_CHARS) { showError('too_long'); return; }
+
+    busy = true;
+    sendBtn.disabled = true;
+    starters.hidden = true;
+    input.value = '';
+    resizeInput();
+    history.push({ role: 'user', content: text });
+    const sent = addMessage('user', text);
+    const typing = addMessage('assistant', 'Typing...');
+    typing.classList.add('chat__typing');
+    log.scrollTop = log.scrollHeight;
+
+    let reply = '';
+    let error = 'unavailable';
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history.slice(-9) }),
+        signal: AbortSignal.timeout(45000)
+      });
+      const data = await response.json();
+      reply = data.reply || '';
+      error = data.error || error;
+    } catch (err) {
+      console.error('Chat error:', err);
+    }
+
+    typing.remove();
+    if (reply) {
+      history.push({ role: 'assistant', content: reply.slice(0, MAX_CHARS) });
+      addMessage('assistant', reply);
+    } else {
+      // Give the visitor their text back so they can retry
+      history.pop();
+      sent.remove();
+      if (!input.value) input.value = text;
+      resizeInput();
+      showError(error);
+    }
+    busy = false;
+    sendBtn.disabled = false;
+  };
+
+  openBtn.addEventListener('click', () => setOpen(true));
+  document.getElementById('chatClose').addEventListener('click', () => setOpen(false));
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); send(input.value); });
+  input.addEventListener('input', resizeInput);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(input.value); }
+  });
+  starters.addEventListener('click', (e) => {
+    if (e.target.matches('button')) { send(e.target.textContent); input.focus(); }
+  });
+})();
 </script>
 
 </body>

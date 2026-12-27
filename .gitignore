@@ -21,3 +21,8 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Cloudflare Worker (local secrets and build cache)
+.dev.vars*
+.env*
+.wrangler/

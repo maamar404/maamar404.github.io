@@ -10,14 +10,16 @@ Personal portfolio website showcasing my work as a Full-Stack Developer, web and
 - **⚡ Scroll Animations**: Sections reveal on scroll, with support for reduced-motion settings
 - **📄 CV Downloads**: Available in English and French
 - **✉️ Contact Form**: Handled by EmailJS
+- **🤖 AI Assistant**: Answers questions about my work and checks job offers against my profile, in English, French and Arabic
 
 ## 🛠️ Technologies
 - HTML5, CSS3 and vanilla JavaScript, all in a single `index.html`
 - Google Fonts: Space Grotesk, DM Mono and Instrument Serif
+- AI assistant: Cloudflare Worker with the Gemini API and Workers AI (see [chatbot-worker](chatbot-worker/README.md))
 - Hosted on GitHub Pages
 
 ## 🔧 Setup
-No dependencies and no build step:
+The page has no dependencies and no build step:
 
 ```bash
 git clone https://github.com/maamar404/maamar404.github.io.git
