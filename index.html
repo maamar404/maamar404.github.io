@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <style>
 /* ========== RESET & BASE ========== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1749,6 +1750,7 @@ section {
           <label for="message">Message</label>
           <textarea id="message" name="message" placeholder="A few lines are enough to start." required></textarea>
         </div>
+        <div class="g-recaptcha" data-sitekey="6LceV1IuAAAAANp1veM33F9s36p5w5OZJDcpg1bq" data-theme="dark"></div>
         <button type="submit" id="submit-btn" class="btn" style="align-self:flex-start;">
           Send Message
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -1888,6 +1890,14 @@ section {
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
+    // Require the reCAPTCHA box to be ticked (skipped if the widget failed to load)
+    const captchaReady = typeof window.grecaptcha?.getResponse === "function";
+    if (captchaReady && !grecaptcha.getResponse()) {
+      formStatus.style.color = "#ff5c5c";
+      formStatus.textContent = "Please tick the reCAPTCHA box.";
+      return;
+    }
+
     // Disable button while sending
     const originalBtnHTML = submitBtn.innerHTML;
     submitBtn.disabled = true;
@@ -1908,6 +1918,8 @@ section {
       .finally(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalBtnHTML;
+        // Each reCAPTCHA check is single-use, so clear it for the next message
+        if (captchaReady) grecaptcha.reset();
       });
   });
 </script>
