@@ -27,7 +27,7 @@ cd maamar404.github.io
 Then open `index.html` in a browser.
 
 ## 📧 Contact
-- **Email**: [mohamedmaamar7@gmail.com](mailto:mohamedmaamar7@gmail.com)
+- **Email**: [contact@mohamedmaamar.com](mailto:contact@mohamedmaamar.com)
 - **Phone**: +212 613 433 722
 - **Location**: Casablanca, Morocco
 
