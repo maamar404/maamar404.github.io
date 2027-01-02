@@ -37,7 +37,7 @@ Then open `index.html` in a browser.
 [GitHub](https://github.com/maamar404) • [LinkedIn](https://linkedin.com/in/maamar-mohamed) • [Behance](https://behance.net/mohamedmaamar7)
 
 ## 📄 License
-© 2026 Mohamed Maamar. Personal portfolio - All rights reserved.
+© 2027 Mohamed Maamar. Personal portfolio - All rights reserved.
 
 ---
 ⭐ **Star if you found this portfolio inspiring!**
